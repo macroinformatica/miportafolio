@@ -189,6 +189,24 @@ return [
     */
     'systems' => [
         [
+            'name'        => 'InnovaTicket · Venta de Entradas',
+            'client'      => 'Plataforma propia · Tingo María y todo el Perú',
+            'type'        => 'Plataforma de ticketing',
+            'category'    => 'web',
+            'description' => 'Plataforma de venta de entradas hecha en Perú para que cualquier organizador venda online, cobre y controle el ingreso a su evento: compra en 3 pasos desde el celular, pago con Yape/Plin por QR, entradas con código QR al correo, registro gratuito para eventos libres, cupones, cortesías y venta en boletería, promotores con enlace propio, control de acceso escaneando el QR (avisa si la entrada ya fue usada), panel del organizador con ventas, registros y liquidaciones, CRM de asistentes y libro de reclamaciones. Reserva las entradas mientras la persona paga, calcula comisiones con IGV y evita vender más que el aforo.',
+            'tags'        => 'Laravel · PHP',
+            'accent'      => '#4F46E5',
+            'images'      => [
+                'img/sistemas/innovaticket-1.webp', // Portada con próximos eventos
+                'img/sistemas/innovaticket-2.webp', // Página del evento
+                'img/sistemas/innovaticket-3.webp', // Compra en 3 pasos
+                'img/sistemas/innovaticket-4.webp', // Dashboard del organizador
+                'img/sistemas/innovaticket-5.webp', // Ventas
+                'img/sistemas/innovaticket-6.webp', // CRM de asistentes
+                'img/sistemas/innovaticket-7.webp', // Control de puerta (escaneo QR)
+            ],
+        ],
+        [
             'name'        => 'Sistema de Préstamos y Cobranzas',
             'client'      => 'PILAR ODRA S.A.C. · Nasca',
             'type'        => 'Sistema web',
