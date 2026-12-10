@@ -32,6 +32,13 @@ return [
         'Facebook' => 'https://www.facebook.com/Macroinformaticaedu/',
     ],
 
+    // Redes que se muestran en la ventana de perfil (inicio).
+    'social_cards' => [
+        ['name' => 'YouTube',  'handle' => '@macroinformaticaedu',  'url' => 'https://www.youtube.com/@macroinformaticaedu',  'icon' => 'video',  'color' => '#DC2626', 'soft' => '#FEF2F2'],
+        ['name' => 'TikTok',   'handle' => '@macro_informaticaedu', 'url' => 'https://www.tiktok.com/@macro_informaticaedu', 'icon' => 'music',  'color' => '#111827', 'soft' => '#F3F4F6'],
+        ['name' => 'Facebook', 'handle' => '/Macroinformaticaedu',  'url' => 'https://www.facebook.com/Macroinformaticaedu/', 'icon' => 'people', 'color' => '#1D4ED8', 'soft' => '#EFF6FF'],
+    ],
+
     // Número de WhatsApp en formato internacional, solo dígitos.
     'whatsapp' => [
         'number'  => env('WHATSAPP_NUMBER', '51989855739'),

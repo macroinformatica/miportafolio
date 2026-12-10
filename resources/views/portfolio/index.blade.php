@@ -115,11 +115,9 @@
                             <span class="px-glare" aria-hidden="true"></span>
                             <div class="window-bar">
                                 <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                                <span class="window-title">raul.dev — perfil</span>
                             </div>
                             <div class="window-body">
-                                <div class="status px-layer" style="--z:24px"><i></i>En línea · {{ $profile['location'] }}</div>
-                                <div class="px-layer" style="--z:44px">
+                                <div class="px-layer" style="--z:36px">
                                     <p class="label-up">Lenguajes y tecnologías</p>
                                     <ul class="chips">
                                         @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
@@ -127,9 +125,17 @@
                                         @endforeach
                                     </ul>
                                 </div>
-                                <div class="stats px-layer" style="--z:64px">
-                                    <div class="stat"><div class="flip" data-count="{{ $profile['years'] }}" data-suffix="+"><b>{{ $profile['years'] }}+</b></div><span>Años</span></div>
-                                    <div class="stat"><div class="flip" data-count="{{ $profile['companies'] }}" data-pad="2"><b>{{ str_pad($profile['companies'], 2, '0', STR_PAD_LEFT) }}</b></div><span>Empresas</span></div>
+                                <div class="px-layer" style="--z:64px">
+                                    <p class="label-up">Sígueme en redes</p>
+                                    <div class="socials">
+                                        @foreach ($p['social_cards'] as $sc)
+                                            <a class="soc" href="{{ $sc['url'] }}" target="_blank" rel="noopener" style="--brand:{{ $sc['color'] }};--brand-soft:{{ $sc['soft'] }}" aria-label="{{ $sc['name'] }}: {{ $sc['handle'] }} (se abre en otra pestaña)">
+                                                <span class="soc-ic">@include('partials.icon', ['n' => $sc['icon'], 's' => 20])</span>
+                                                <span class="soc-txt"><b>{{ $sc['name'] }}</b><small>{{ $sc['handle'] }}</small></span>
+                                                <span class="soc-go" aria-hidden="true">@include('partials.icon', ['n' => 'external', 's' => 14])</span>
+                                            </a>
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
                         </div>
