@@ -273,6 +273,38 @@ return [
                 'img/sistemas/gym-1.webp', // Nueva membresía
             ],
         ],
+        [
+            'name'        => 'Plataforma de Simulacros de Examen',
+            'client'      => 'Evalúa · Profe López',
+            'type'        => 'Plataforma web',
+            'category'    => 'web',
+            'description' => 'Simulacros de ascenso y nombramiento docente iguales al examen real: preguntas de años anteriores por especialidad, cronómetro en tiempo real, navegador de preguntas, notas y marcadores, resultado inmediato por competencia con la explicación de cada respuesta, descarga en PDF y planes de suscripción.',
+            'tags'        => '',
+            'accent'      => '#1D4ED8',
+            'images'      => [
+                'img/sistemas/simulacros-1.webp', // Portada
+                'img/sistemas/simulacros-2.webp', // Cómo funciona
+                'img/sistemas/simulacros-3.webp', // Panel del docente
+                'img/sistemas/simulacros-4.webp', // Resolviendo un simulacro
+                'img/sistemas/simulacros-5.webp', // Resultado
+            ],
+        ],
+        [
+            'name'        => 'Aula Virtual con Gestión Académica',
+            'client'      => 'Centro de Idiomas',
+            'type'        => 'Plataforma de cursos en línea',
+            'category'    => 'web',
+            'description' => 'Plataforma de cursos en línea con paneles para administrador, docente y estudiante: grupos y horarios, módulos con lecciones, tareas, material y exámenes, asistencia y notas, además de cobranza, cierre de caja y pagos de los alumnos.',
+            'tags'        => '',
+            'accent'      => '#15803D',
+            'images'      => [
+                'img/sistemas/aula-1.webp', // Inicio de sesión
+                'img/sistemas/aula-2.webp', // Grupos (administrador)
+                'img/sistemas/aula-3.webp', // Panel del docente
+                'img/sistemas/aula-4.webp', // Lecciones y tareas
+                'img/sistemas/aula-5.webp', // Mis cursos (estudiante)
+            ],
+        ],
         // Agrega aquí tus próximos sistemas con la misma estructura.
     ],
 
