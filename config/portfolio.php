@@ -215,11 +215,11 @@ return [
             'tags'        => 'Laravel · MySQL',
             'accent'      => '#0F766E',
             'images'      => [
+                'img/sistemas/hotel-5.webp', // Web: portada del hotel (portada del sistema)
                 'img/sistemas/hotel-1.webp', // Recepción: alquiler rápido
                 'img/sistemas/hotel-2.webp', // Configuración: tipos de habitación
                 'img/sistemas/hotel-3.webp', // Web: reserva en línea con pago del 50 %
                 'img/sistemas/hotel-4.webp', // Web: habitaciones y precios
-                'img/sistemas/hotel-5.webp', // Web: portada del hotel
             ],
         ],
         [
