@@ -197,6 +197,21 @@ return [
                 'img/sistemas/hotel-5.webp', // Web: portada del hotel
             ],
         ],
+        [
+            'name'        => 'CRM para el Sector Minero',
+            'client'      => 'Consultores Internacionales en Minería y Proyectos',
+            'type'        => 'CRM',
+            'category'    => 'datos',
+            'description' => 'Centraliza empresas, profesionales y decisores clave de la minería (contacto, cargo, sector, país y unidad de negocio) con carga CSV, búsqueda, detección de duplicados, segmentación por reglas, exportación a CSV/Excel y envío de correos.',
+            'tags'        => 'CodeIgniter 4 · PHP · Mailgun',
+            'accent'      => '#A16207',
+            'images'      => [
+                'img/sistemas/crm-1.webp', // Panel de contactos
+                'img/sistemas/crm-2.webp', // Segmentación por reglas
+                'img/sistemas/crm-3.webp', // Agregar contacto
+                'img/sistemas/crm-4.webp', // Inicio de sesión
+            ],
+        ],
         // Agrega aquí tus próximos sistemas con la misma estructura.
     ],
 
