@@ -24,5 +24,9 @@
 @case('people')<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 13.6c2.9.1 5 2 5 4.9"/>@break
 @case('external')<path d="M14 4h6v6M10 14 20 4M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>@break
 @case('send')<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>@break
+@case('user')<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>@break
+@case('loop')<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>@break
+@case('code')<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>@break
+@case('briefcase')<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>@break
 @endswitch
 </svg>

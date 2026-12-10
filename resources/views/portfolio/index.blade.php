@@ -63,19 +63,19 @@
     <aside class="side-l" id="sideMenu" aria-label="Secciones del portafolio">
         <div class="side-group">
             <p class="side-title">Sobre mí</p>
-            <a href="#intro" data-spy="intro">Introducción</a>
-            <a href="#metodologias" data-spy="metodologias">Metodologías</a>
-            <a href="#stack" data-spy="stack">Stack técnico</a>
+            <a href="#intro" data-spy="intro"><span class="side-ic">@include('partials.icon', ['n' => 'user', 's' => 17, 'w' => 1.8])</span>Introducción</a>
+            <a href="#metodologias" data-spy="metodologias"><span class="side-ic">@include('partials.icon', ['n' => 'loop', 's' => 17, 'w' => 1.8])</span>Metodologías</a>
+            <a href="#stack" data-spy="stack"><span class="side-ic">@include('partials.icon', ['n' => 'code', 's' => 17, 'w' => 1.8])</span>Stack técnico</a>
         </div>
         <div class="side-group">
             <p class="side-title">Trayectoria</p>
-            <a href="#experiencia" data-spy="experiencia">Experiencia laboral</a>
-            <a href="#sistemas" data-open-panel>Sistemas a medida</a>
+            <a href="#experiencia" data-spy="experiencia"><span class="side-ic">@include('partials.icon', ['n' => 'briefcase', 's' => 17, 'w' => 1.8])</span>Experiencia laboral</a>
+            <a href="#sistemas" data-open-panel><span class="side-ic">@include('partials.icon', ['n' => 'grid', 's' => 17, 'w' => 1.8])</span>Sistemas a medida<span class="side-badge">{{ $systems->count() }}</span></a>
         </div>
         <div class="side-group">
             <p class="side-title">Contacto</p>
-            <a href="#contacto" data-spy="contacto">Escríbeme</a>
-            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="#contacto" data-spy="contacto"><span class="side-ic">@include('partials.icon', ['n' => 'mail', 's' => 17, 'w' => 1.8])</span>Escríbeme</a>
+            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener"><span class="side-ic">@include('partials.icon', ['n' => 'chat', 's' => 17, 'w' => 1.8])</span>WhatsApp<span class="side-ext">@include('partials.icon', ['n' => 'external', 's' => 13])</span></a>
         </div>
     </aside>
 
