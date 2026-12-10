@@ -237,6 +237,42 @@ return [
                 'img/sistemas/crm-4.webp', // Inicio de sesión
             ],
         ],
+        [
+            'name'        => 'Sistema POS Multiempresa',
+            'client'      => 'Multiempresa · varias sucursales',
+            'type'        => 'Punto de venta',
+            'category'    => 'web',
+            'description' => 'Automatiza y controla de manera eficiente los procesos de compra, venta, stock y traslado de productos entre todas tus sucursales.',
+            'tags'        => 'Compras · Ventas · Stock · Traslados',
+            'accent'      => '#7C3AED',
+            'images'      => [
+                'img/sistemas/pos-1.webp', // Tablero
+            ],
+        ],
+        [
+            'name'        => 'Sistema de Inventario',
+            'client'      => 'Laravel 12 + Livewire',
+            'type'        => 'Sistema web',
+            'category'    => 'web',
+            'description' => 'Solución web moderna para gestionar de forma eficiente, segura y centralizada los productos, almacenes y movimientos de stock de una organización. Gracias a Livewire, todo responde en tiempo real y sin recargar la página.',
+            'tags'        => 'Laravel 12 · Livewire',
+            'accent'      => '#0369A1',
+            'images'      => [
+                'img/sistemas/inventario-1.webp', // Dashboard
+            ],
+        ],
+        [
+            'name'        => 'Sistema de Gestión para Gimnasios',
+            'client'      => 'Gimnasios, academias y centros fitness',
+            'type'        => 'Sistema web',
+            'category'    => 'web',
+            'description' => 'Plataforma moderna e intuitiva que optimiza la administración operativa y financiera de gimnasios, academias de entrenamiento y centros fitness, mejorando la experiencia del administrador y de los clientes.',
+            'tags'        => 'Laravel 12',
+            'accent'      => '#047857',
+            'images'      => [
+                'img/sistemas/gym-1.webp', // Nueva membresía
+            ],
+        ],
         // Agrega aquí tus próximos sistemas con la misma estructura.
     ],
 
