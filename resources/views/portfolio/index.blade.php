@@ -240,22 +240,19 @@
 
                 <div class="contact-grid">
                     <div class="contact-info reveal">
-                        <a class="cinfo" href="mailto:{{ $profile['email'] }}">
-                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'mail', 's' => 18])</span>
-                            <span style="min-width:0"><small>Correo</small><b class="email">{{ $profile['email'] }}</b></span>
-                        </a>
-                        <a class="cinfo" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">
-                            <span class="cinfo-ic wa">@include('partials.icon', ['n' => 'chat', 's' => 18])</span>
-                            <span><small>WhatsApp</small><b>{{ $profile['phone'] }}</b></span>
-                        </a>
-                        <a class="cinfo" href="{{ $p['social']['LinkedIn'] }}" target="_blank" rel="noopener">
-                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'linkedin', 's' => 18])</span>
-                            <span><small>LinkedIn</small><b>/in/yhampiher</b></span>
-                        </a>
-                        <div class="cinfo">
-                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'pin', 's' => 18])</span>
-                            <span><small>Ubicación</small><b>{{ $profile['location'] }} · Remoto o presencial</b></span>
-                        </div>
+                        @php($mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($profile['location']))
+                        @foreach ([
+                            ['Correo', $profile['email'], 'mailto:' . $profile['email'], 'gmail', '#EA4335', '#FEF2F2', 'Escríbeme un correo ↗', 'Clic para escribir', false],
+                            ['WhatsApp', $profile['phone'], $whatsappUrl, 'whatsapp', '#1FAF5A', '#EAFBF1', 'Chatea conmigo ↗', 'Clic para chatear', true],
+                            ['LinkedIn', '/in/yhampiher', $p['social']['LinkedIn'], 'linkedin', '#0A66C2', '#EFF6FF', 'Ver mi LinkedIn ↗', 'Clic para visitar', true],
+                            ['Ubicación', $profile['location'] . ' · Remoto o presencial', $mapsUrl, 'google-maps', '#1A73E8', '#E8F0FE', 'Ver en Google Maps ↗', 'Clic para ver el mapa', true],
+                        ] as [$cName, $cValue, $cUrl, $cLogo, $cColor, $cSoft, $cToast, $cHint, $cBlank])
+                            <a class="soc cinfo" href="{{ $cUrl }}" @if ($cBlank) target="_blank" rel="noopener" @endif style="--brand:{{ $cColor }};--brand-soft:{{ $cSoft }}" data-toast="{{ $cToast }}" data-hint="{{ $cHint }}" aria-label="{{ $cName }}: {{ $cValue }}">
+                                <span class="soc-ic"><img src="{{ asset('img/redes/' . $cLogo . '.svg') }}" alt="" width="24" height="24"></span>
+                                <span class="soc-txt"><b>{{ $cName }}</b><small>{!! str_replace('@', '<wbr>@', e($cValue)) !!}</small></span>
+                                <span class="soc-go" aria-hidden="true">@include('partials.icon', ['n' => 'external', 's' => 14])</span>
+                            </a>
+                        @endforeach
                     </div>
 
                     <form class="form-card reveal" id="contactForm" method="POST" action="{{ route('portfolio.contact') }}" novalidate>

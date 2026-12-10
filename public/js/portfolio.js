@@ -536,6 +536,7 @@
             return layer;
         }
         function openLink(url) {
+            if (/^(mailto|tel):/.test(url)) { window.location.href = url; return; }
             var w = window.open(url, '_blank');
             if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
         }
@@ -641,12 +642,12 @@
             if (card._fillAnim) card._fillAnim.cancel();
             card._fillAnim = fill.animate([{ transform: 'scale(0)' }, { transform: 'scale(' + reach + ')' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
             card.classList.add('is-launch');
-            if (d.small) d.small.textContent = 'Clic para visitar';
+            if (d.small) d.small.textContent = card.getAttribute('data-hint') || 'Clic para visitar';
             spinIcon(d.ic, false);
             var now = Date.now();
             if (!card._lastBurst || now - card._lastBurst > 900) { card._lastBurst = now; burstFrom(d.ic, e.clientX, e.clientY, d.brand); }
             hideToast(card._toast);
-            if (d.link) card._toast = toast(card, 'Visitar mi ' + d.name + ' ↗', d.brand);
+            if (d.link) card._toast = toast(card, card.getAttribute('data-toast') || ('Visitar mi ' + d.name + ' ↗'), d.brand);
         }
         function leave(card, e) {
             if (!card._hot) return;
@@ -673,7 +674,7 @@
             card.animate([{ scale: '1' }, { scale: '.94', offset: .18 }, { scale: '1.05', offset: .55 }, { scale: '1' }], { duration: 650, easing: 'ease-out' });
             spinIcon(d.ic, true);
             burstFrom(d.ic, e.clientX, e.clientY, d.brand);
-            var t = toast(card, 'Abriendo ' + d.name + ' ↗', d.brand);
+            var t = toast(card, card.getAttribute('data-toast') || ('Abriendo ' + d.name + ' ↗'), d.brand);
             setTimeout(function () { openLink(url); }, 720);
             setTimeout(function () {
                 hideToast(t);

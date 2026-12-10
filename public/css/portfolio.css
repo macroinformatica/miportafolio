@@ -152,6 +152,9 @@ button { font: inherit; }
 .soc-go { margin-left: auto; color: var(--muted-2); opacity: .6; transition: opacity .3s ease, transform .3s ease, color .3s ease; }
 .soc:hover .soc-go { opacity: 1; color: var(--brand); transform: translate(2px, -2px); }
 .soc-ic, .soc-txt, .soc-go { position: relative; z-index: 1; }
+.soc.cinfo { animation: none; padding: 14px 16px; gap: 14px; }
+.soc.cinfo .soc-txt small { font-size: 13px; white-space: normal; overflow: visible; overflow-wrap: break-word; word-break: normal; line-height: 1.4; }
+.soc.cinfo .soc-go { display: none; }
 .soc-fill { position: absolute; left: var(--fx, 50%); top: var(--fy, 50%); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--brand) 82%, #FFF) 0%, var(--brand) 70%); transform: scale(0); pointer-events: none; z-index: 0; }
 .soc-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .85); transform: scaleX(0); transform-origin: left; z-index: 2; pointer-events: none; }
 .soc.is-launch { border-color: var(--brand); box-shadow: 0 18px 40px color-mix(in srgb, var(--brand) 40%, transparent); }
@@ -252,13 +255,6 @@ button { font: inherit; }
 /* Contacto */
 .contact-grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
 .contact-info { display: flex; flex-direction: column; gap: 10px; }
-.cinfo { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFF; color: var(--ink); text-decoration: none; transition: border-color .2s ease, translate .2s ease; }
-a.cinfo:hover { color: var(--ink); border-color: #D1D5DB; translate: 0 -2px; }
-.cinfo-ic { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: var(--red-soft); color: var(--red); display: flex; align-items: center; justify-content: center; }
-.cinfo-ic.wa { background: #EAFBF1; color: #15803D; }
-.cinfo small { display: block; font-size: 12px; color: var(--muted-2); }
-.cinfo b { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.cinfo b.email { font-size: 13px; }
 .form-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: #FFF; box-shadow: 0 18px 40px rgba(17, 24, 39, .06); }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
