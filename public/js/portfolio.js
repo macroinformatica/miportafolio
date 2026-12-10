@@ -86,19 +86,79 @@
 
     /* ---------------- Contadores ---------------- */
     $$('[data-count]').forEach(function (el) {
+        var out = el.querySelector('b') || el;
         var target = parseInt(el.getAttribute('data-count'), 10) || 0;
         var suffix = el.getAttribute('data-suffix') || '';
         var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
         var fmt = function (n) { var s = String(n); while (s.length < pad) s = '0' + s; return s + suffix; };
-        if (reduceMotion) { el.textContent = fmt(target); return; }
-        el.textContent = fmt(0);
+        if (reduceMotion) { out.textContent = fmt(target); return; }
+        out.textContent = fmt(0);
         var start = performance.now() + 600, dur = 1600;
         (function tick(now) {
             var p = Math.max(0, Math.min(1, (now - start) / dur));
-            el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            out.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
             if (p < 1) requestAnimationFrame(tick);
         })(performance.now());
     });
+
+    /* ---------------- Ventana de perfil: parallax 3D ---------------- */
+    (function parallax() {
+        var stage = $('#pxStage'), card = $('#pxCard');
+        if (!stage || !card || reduceMotion) return;
+        var decos = $$('.px-deco', stage);
+        var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        var t = { rx: 0, ry: 0, mx: 0, my: 0 };   // objetivo
+        var c = { rx: 0, ry: 0, mx: 0, my: 0 };   // valor actual (suavizado)
+        var gx = 50, gy = 0, running = false, lastScroll = 0;
+
+        function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+        if (finePointer) {
+            stage.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+                var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+                t.rx = (py - .5) * -10;
+                t.ry = (px - .5) * 14;
+                t.mx = px - .5; t.my = py - .5;
+                gx = px * 100; gy = py * 100;
+                card.classList.add('is-hover');
+                kick();
+            });
+            stage.addEventListener('pointerleave', function () {
+                t.rx = 0; t.ry = 0; t.mx = 0; t.my = 0;
+                card.classList.remove('is-hover');
+                kick();
+            });
+        }
+        window.addEventListener('scroll', function () { lastScroll = performance.now(); kick(); }, { passive: true });
+        window.addEventListener('resize', kick);
+
+        function frame(now) {
+            var r = stage.getBoundingClientRect();
+            var vh = window.innerHeight || 1;
+            // -1 cuando está abajo de la pantalla, 0 al centro, +1 arriba.
+            var sp = Math.max(-1.2, Math.min(1.2, (vh / 2 - (r.top + r.height / 2)) / vh));
+            var k = .1;
+            c.rx += (t.rx - c.rx) * k; c.ry += (t.ry - c.ry) * k;
+            c.mx += (t.mx - c.mx) * .08; c.my += (t.my - c.my) * .08;
+
+            card.style.setProperty('--rx', (c.rx + sp * 6).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', c.ry.toFixed(2) + 'deg');
+            card.style.setProperty('--sy', (sp * -18).toFixed(1) + 'px');
+            card.style.setProperty('--gx', gx.toFixed(1) + '%');
+            card.style.setProperty('--gy', gy.toFixed(1) + '%');
+            for (var i = 0; i < decos.length; i++) {
+                var d = parseFloat(decos[i].getAttribute('data-depth')) || .5;
+                decos[i].style.setProperty('--dx', (c.mx * -46 * d).toFixed(1) + 'px');
+                decos[i].style.setProperty('--dy', (sp * 110 * d + c.my * -46 * d).toFixed(1) + 'px');
+            }
+            var moving = Math.abs(t.rx - c.rx) > .02 || Math.abs(t.ry - c.ry) > .02 || Math.abs(t.mx - c.mx) > .002 || Math.abs(t.my - c.my) > .002;
+            if (moving || now - lastScroll < 200) requestAnimationFrame(frame);
+            else running = false;
+        }
+        kick();
+    })();
 
     /* ---------------- Aparición al hacer scroll ---------------- */
     var reveals = $$('.reveal');

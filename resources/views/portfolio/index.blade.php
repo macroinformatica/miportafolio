@@ -101,24 +101,37 @@
                 </div>
                 <p class="lead fx-up d2">{{ $profile['headline'] }}</p>
 
-                <div class="window fx-up d4">
-                    <div class="window-bar">
-                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                        <span class="window-title">raul.dev — perfil</span>
-                    </div>
-                    <div class="window-body">
-                        <div class="status"><i></i>En línea · {{ $profile['location'] }}</div>
-                        <div>
-                            <p class="label-up">Lenguajes y tecnologías</p>
-                            <ul class="chips">
-                                @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
-                                    <li><i style="background:{{ $fg }}"></i>{{ $name }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        <div class="stats">
-                            <div class="stat"><div class="flip" data-count="{{ $profile['years'] }}" data-suffix="+">{{ $profile['years'] }}+</div><span>Años</span></div>
-                            <div class="stat"><div class="flip" data-count="{{ $profile['companies'] }}" data-pad="2">{{ str_pad($profile['companies'], 2, '0', STR_PAD_LEFT) }}</div><span>Empresas</span></div>
+                <div class="px-stage fx-up d4" id="pxStage">
+                    {{-- Capas decorativas: se mueven a distinta velocidad (parallax) --}}
+                    <span class="px-deco px-blob" data-depth="0.9" aria-hidden="true"></span>
+                    <span class="px-deco px-dots" data-depth="0.35" aria-hidden="true"></span>
+                    <span class="px-deco px-ring" data-depth="0.7" aria-hidden="true"></span>
+                    <span class="px-deco px-tag" data-depth="1.3" aria-hidden="true">&lt;/&gt;</span>
+                    <span class="px-deco px-spark" data-depth="1.1" aria-hidden="true"></span>
+
+                    <div class="px-float">
+                        <div class="window" id="pxCard">
+                            <span class="px-glow" aria-hidden="true"></span>
+                            <span class="px-glare" aria-hidden="true"></span>
+                            <div class="window-bar">
+                                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                                <span class="window-title">raul.dev — perfil</span>
+                            </div>
+                            <div class="window-body">
+                                <div class="status px-layer" style="--z:24px"><i></i>En línea · {{ $profile['location'] }}</div>
+                                <div class="px-layer" style="--z:44px">
+                                    <p class="label-up">Lenguajes y tecnologías</p>
+                                    <ul class="chips">
+                                        @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
+                                            <li style="--c:{{ $fg }}"><i style="background:{{ $fg }}"></i>{{ $name }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                                <div class="stats px-layer" style="--z:64px">
+                                    <div class="stat"><div class="flip" data-count="{{ $profile['years'] }}" data-suffix="+"><b>{{ $profile['years'] }}+</b></div><span>Años</span></div>
+                                    <div class="stat"><div class="flip" data-count="{{ $profile['companies'] }}" data-pad="2"><b>{{ str_pad($profile['companies'], 2, '0', STR_PAD_LEFT) }}</b></div><span>Empresas</span></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
