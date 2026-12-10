@@ -181,6 +181,22 @@ return [
                 'img/sistemas/prestamos-7.webp', // Reporte PDF de cartera
             ],
         ],
+        [
+            'name'        => 'Sistema de Gestión Hotelera',
+            'client'      => 'Hotel Los Ciruelos · Zúñiga, Cañete',
+            'type'        => 'Sistema web',
+            'category'    => 'web',
+            'description' => 'Automatiza el hotel de punta a punta: recepción, alquiler por horas o por noche, check-in y salida, caja por turnos, minibar, comprobantes, reportes y reservas web con adelanto por Yape o Plin.',
+            'tags'        => 'Laravel · MySQL',
+            'accent'      => '#0F766E',
+            'images'      => [
+                'img/sistemas/hotel-1.webp', // Recepción: alquiler rápido
+                'img/sistemas/hotel-2.webp', // Configuración: tipos de habitación
+                'img/sistemas/hotel-3.webp', // Web: reserva en línea con pago del 50 %
+                'img/sistemas/hotel-4.webp', // Web: habitaciones y precios
+                'img/sistemas/hotel-5.webp', // Web: portada del hotel
+            ],
+        ],
         // Agrega aquí tus próximos sistemas con la misma estructura.
     ],
 
