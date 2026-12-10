@@ -1,0 +1,407 @@
+@extends('layouts.app')
+
+@php
+    $profile = $p['profile'];
+    $systems = collect($p['systems'])->values()->map(fn ($s, $i) => [
+        'id'          => $i,
+        'name'        => $s['name'],
+        'type'        => $s['type'],
+        'category'    => $s['category'],
+        'description' => $s['description'] ?? '',
+        'tags'        => $s['tags'] ?? '',
+        'accent'      => $s['accent'] ?? '#D42A02',
+        'images'      => collect($s['images'] ?? [])->map(fn ($img) => asset($img))->values()->all(),
+    ]);
+    $cvExists = is_file(public_path($profile['cv']));
+@endphp
+
+@section('title', $profile['name'] . ' · Backend e IA')
+@section('description', strip_tags($profile['headline']))
+
+@section('content')
+<div class="bg-glow" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+{{-- ============ HEADER ============ --}}
+<header class="site-header">
+    <div class="header-row">
+        <div style="display:flex;align-items:center;gap:10px">
+            <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideMenu">@include('partials.icon', ['n' => 'menu', 's' => 20])</button>
+            <a href="#intro" class="brand">
+                <span class="brand-mark">{{ $profile['initials'] }}</span>
+                <span class="brand-name">{{ $profile['name'] }}</span>
+                <span class="brand-pill">Portafolio</span>
+            </a>
+        </div>
+        <button class="search-btn" type="button" id="searchBtn" aria-label="Buscar sistemas">
+            @include('partials.icon', ['n' => 'search'])
+            <span>Buscar sistemas…</span>
+            <span class="kbd">Ctrl K</span>
+        </button>
+        <nav class="header-links" aria-label="Enlaces">
+            <a href="{{ $p['social']['GitHub'] }}" target="_blank" rel="noopener">GitHub</a>
+            <a href="{{ $p['social']['LinkedIn'] }}" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="#contacto" class="btn-red btn-shine">Contactar @include('partials.icon', ['n' => 'arrow', 's' => 14, 'w' => 2.4])</a>
+        </nav>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+        <a href="#intro" data-spy="intro">Portafolio</a>
+        <a href="#sistemas" data-spy="sistemas">Sistemas</a>
+        <a href="#experiencia" data-spy="experiencia">Experiencia</a>
+        <a href="#contacto" data-spy="contacto">Contacto</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    {{-- ============ MENÚ IZQUIERDO ============ --}}
+    <aside class="side-l" id="sideMenu" aria-label="Secciones del portafolio">
+        <div class="side-group">
+            <p class="side-title">Empezando</p>
+            <a href="#intro" data-spy="intro">Introducción</a>
+            <a href="#perfil" data-spy="perfil">Perfil</a>
+            <a href="#stack" data-spy="stack">Stack técnico</a>
+        </div>
+        <div class="side-group">
+            <p class="side-title">Sistemas para empresas particulares</p>
+            @foreach ($p['system_filters'] as $key => $label)
+                @continue($key === 'todos')
+                <a href="#sistemas" data-filter-link="{{ $key }}">{{ $label === 'Web' ? 'Sistemas web' : ($label === 'IA' ? 'Soluciones con IA' : ($label === 'Datos' ? 'Dashboards y datos' : $label)) }}</a>
+            @endforeach
+        </div>
+        <div class="side-group">
+            <p class="side-title">Experiencia</p>
+            @foreach ($p['experience'] as $job)
+                <a href="#exp-{{ $loop->index }}">{{ $job['short'] }}</a>
+            @endforeach
+        </div>
+        <div class="side-group">
+            <p class="side-title">Contacto</p>
+            <a href="#contacto" data-spy="contacto">Escríbeme</a>
+            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </aside>
+
+    {{-- ============ CONTENIDO ============ --}}
+    <main class="main" id="main">
+        <article class="article">
+
+            {{-- Introducción --}}
+            <section id="intro" data-section>
+                <p class="eyebrow fx-up">Empezando</p>
+                <div class="h1-wrap">
+                    <h1 class="h1 fx-up d1">Hola, soy {{ $profile['name'] }}</h1>
+                    <div class="sticker" aria-hidden="true">
+                        <div class="sticker-bg"></div>
+                        <p class="sticker-txt"><small>Backend</small><b>+ IA</b></p>
+                    </div>
+                </div>
+                <p class="lead fx-up d2">{{ $profile['headline'] }}</p>
+
+                <div class="cards-2 fx-up d3">
+                    <a href="#sistemas" class="card-link">
+                        <span class="card-ic">@include('partials.icon', ['n' => 'monitor', 's' => 20])</span>
+                        <span class="card-t">Ver sistemas <span class="arr" aria-hidden="true">→</span></span>
+                        <span class="card-d">Sistemas web, IA y automatización hechos a medida.</span>
+                    </a>
+                    <a href="{{ $cvExists ? asset($profile['cv']) : '#contacto' }}" class="card-link" @if ($cvExists) download @endif>
+                        <span class="card-ic">@include('partials.icon', ['n' => 'download', 's' => 20])</span>
+                        <span class="card-t">Descargar CV <span class="arr" aria-hidden="true">→</span></span>
+                        <span class="card-d">Mi experiencia completa en PDF, lista para tu proceso de selección.</span>
+                    </a>
+                </div>
+
+                <div class="window fx-up d4">
+                    <div class="window-bar">
+                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                        <span class="window-title">raul.dev — perfil</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="status"><i></i>En línea · {{ $profile['location'] }}</div>
+                        <div>
+                            <p class="label-up">Lenguajes y tecnologías</p>
+                            <ul class="chips">
+                                @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
+                                    <li><i style="background:{{ $fg }}"></i>{{ $name }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <div class="stats">
+                            <div class="stat"><div class="flip" data-count="{{ $profile['years'] }}" data-suffix="+">{{ $profile['years'] }}+</div><span>Años</span></div>
+                            <div class="stat"><div class="flip" data-count="{{ $profile['companies'] }}" data-pad="2">{{ str_pad($profile['companies'], 2, '0', STR_PAD_LEFT) }}</div><span>Empresas</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            {{-- Perfil --}}
+            <section id="perfil" data-section>
+                <h2 class="h2 reveal">Perfil</h2>
+                <p class="p reveal">{!! $profile['summary'] !!}</p>
+
+                <h3 style="margin:32px 0 0;font-size:20px;font-weight:600;letter-spacing:-.01em" class="reveal">Cómo trabajo</h3>
+                <ol class="steps reveal">
+                    @foreach ($p['steps'] as [$title, $text])
+                        <li class="step">
+                            <div class="step-rail"><span class="step-n">{{ $loop->iteration }}</span><span class="step-line"></span></div>
+                            <div class="step-body"><b>{{ $title }}</b><p>{{ $text }}</p></div>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <hr class="divider">
+
+            {{-- Stack --}}
+            <section id="stack" data-section>
+                <h2 class="h2 reveal">Stack técnico</h2>
+                <p class="p reveal">Las herramientas con las que construyo a diario:</p>
+                <h3 class="label-up reveal" style="margin-top:28px;font-size:13px">Lenguajes y tecnologías</h3>
+                <ul class="tgrid reveal">
+                    @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
+                        <li class="tech"><span class="tech-ic" style="background:{{ $bg }};color:{{ $fg }}" aria-hidden="true">{{ $abbr }}</span><span class="tech-n">{{ $name }}</span></li>
+                    @endforeach
+                </ul>
+                <div class="terminal reveal">
+                    <div class="terminal-bar"><span>terminal</span><button class="copy-btn" type="button" id="copyStack" aria-label="Copiar stack">@include('partials.icon', ['n' => 'copy'])</button></div>
+<pre id="stackText"><span class="pr">$</span> whoami
+<span class="out">raul-evangelista — backend &amp; ia</span>
+<span class="pr">$</span> cat stack.txt
+@foreach ($p['terminal'] as $line)<span class="out">{{ $line }}</span>
+@endforeach<span class="pr">$</span> <span class="caret"></span></pre>
+                </div>
+                <div class="note reveal" role="note">
+                    <span style="color:var(--red);flex:0 0 20px;margin-top:2px">@include('partials.icon', ['n' => 'info', 's' => 20])</span>
+                    <p>¿Necesitas automatizar un proceso con IA o n8n? <a href="#contacto">Escríbeme</a> y lo revisamos juntos.</p>
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            {{-- Experiencia --}}
+            <section id="experiencia" data-section>
+                <h2 class="h2 reveal">Experiencia</h2>
+                <p class="p reveal">Más de {{ $profile['years'] }} años desarrollando software para empresas en Perú y México.</p>
+                <ol class="tl">
+                    @foreach ($p['experience'] as $job)
+                        <li class="tl-item reveal" id="exp-{{ $loop->index }}">
+                            <div class="tl-date"><p class="tl-year">{{ $job['year'] }}</p><p class="tl-dur">{{ $job['duration'] }}</p></div>
+                            <div class="tl-rail"><span class="tl-dot {{ $job['current'] ? 'current' : '' }}"></span></div>
+                            <article class="tl-card">
+                                <div class="tl-head">
+                                    <div>
+                                        <h3 class="tl-role">{{ $job['role'] }}</h3>
+                                        <p class="tl-company">{{ $job['company'] }}</p>
+                                    </div>
+                                    @if ($job['badge'])
+                                        <span class="badge {{ $job['badge'] === 'Actual' ? 'dark' : '' }}">{{ $job['badge'] }}</span>
+                                    @endif
+                                </div>
+                                <div class="tl-meta">
+                                    <span>@include('partials.icon', ['n' => 'calendar', 's' => 14]){{ $job['period'] }}</span>
+                                    <span>@include('partials.icon', ['n' => 'pin', 's' => 14]){{ $job['location'] }}</span>
+                                </div>
+                                <p class="label-up">Funciones</p>
+                                <ul class="tl-fn">
+                                    @foreach ($job['functions'] as $fn)
+                                        <li>{!! $fn !!}</li>
+                                    @endforeach
+                                </ul>
+                                <div class="tags">
+                                    @foreach ($job['tags'] as $tag)<span>{{ $tag }}</span>@endforeach
+                                </div>
+                            </article>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <hr class="divider">
+
+            {{-- Contacto --}}
+            <section id="contacto" data-section>
+                <h2 class="h2 reveal">Contacto</h2>
+                <p class="p reveal">¿Tienes un proyecto o una oferta laboral? Escríbeme y te respondo lo antes posible.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <a class="cinfo" href="mailto:{{ $profile['email'] }}">
+                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'mail', 's' => 18])</span>
+                            <span style="min-width:0"><small>Correo</small><b class="email">{{ $profile['email'] }}</b></span>
+                        </a>
+                        <a class="cinfo" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">
+                            <span class="cinfo-ic wa">@include('partials.icon', ['n' => 'chat', 's' => 18])</span>
+                            <span><small>WhatsApp</small><b>{{ $profile['phone'] }}</b></span>
+                        </a>
+                        <a class="cinfo" href="{{ $p['social']['LinkedIn'] }}" target="_blank" rel="noopener">
+                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'linkedin', 's' => 18])</span>
+                            <span><small>LinkedIn</small><b>/in/yhampiher</b></span>
+                        </a>
+                        <div class="cinfo">
+                            <span class="cinfo-ic">@include('partials.icon', ['n' => 'pin', 's' => 18])</span>
+                            <span><small>Ubicación</small><b>{{ $profile['location'] }} · Remoto o presencial</b></span>
+                        </div>
+                    </div>
+
+                    <form class="form-card reveal" id="contactForm" method="POST" action="{{ route('portfolio.contact') }}" novalidate>
+                        @csrf
+                        <div class="form-alert ok {{ session('contact_ok') ? 'show' : '' }}" id="formOk" role="status" aria-live="polite">{{ session('contact_ok') }}</div>
+                        <div class="form-alert err {{ $errors->any() ? 'show' : '' }}" id="formErr" role="alert">@if ($errors->any()) Revisa los campos marcados. @endif</div>
+
+                        <div class="form-row">
+                            <div class="field @error('name') has-error @enderror">
+                                <label for="f-name">Nombre</label>
+                                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required value="{{ old('name') }}">
+                                <span class="field-error" data-error-for="name">@error('name'){{ $message }}@enderror</span>
+                            </div>
+                            <div class="field @error('email') has-error @enderror">
+                                <label for="f-email">Correo</label>
+                                <input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required value="{{ old('email') }}">
+                                <span class="field-error" data-error-for="email">@error('email'){{ $message }}@enderror</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field @error('phone') has-error @enderror">
+                                <label for="f-phone">Teléfono <em>(opcional)</em></label>
+                                <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" value="{{ old('phone') }}">
+                                <span class="field-error" data-error-for="phone">@error('phone'){{ $message }}@enderror</span>
+                            </div>
+                            <div class="field @error('topic') has-error @enderror">
+                                <label for="f-topic">Motivo</label>
+                                <select id="f-topic" name="topic">
+                                    @foreach ($p['contact']['topics'] as $topic)
+                                        <option value="{{ $topic }}" @selected(old('topic') === $topic)>{{ $topic }}</option>
+                                    @endforeach
+                                </select>
+                                <span class="field-error" data-error-for="topic">@error('topic'){{ $message }}@enderror</span>
+                            </div>
+                        </div>
+                        <div class="field @error('message') has-error @enderror">
+                            <label for="f-message">Mensaje</label>
+                            <textarea id="f-message" name="message" maxlength="3000" required placeholder="Cuéntame brevemente qué necesitas…">{{ old('message') }}</textarea>
+                            <span class="field-error" data-error-for="message">@error('message'){{ $message }}@enderror</span>
+                        </div>
+                        <div class="hp" aria-hidden="true">
+                            <label for="f-website">No llenar este campo</label>
+                            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="form-foot">
+                            <small>Tus datos solo se usan para responderte.</small>
+                            <button class="btn-send btn-shine" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="txt">Enviar mensaje</span> @include('partials.icon', ['n' => 'send', 's' => 16])</button>
+                        </div>
+                    </form>
+                </div>
+
+                {{-- Calificación --}}
+                <div class="rating reveal" id="rating" data-voted="{{ $rating['hasVoted'] ? '1' : '0' }}" data-mine="{{ $rating['myStars'] ?? 0 }}">
+                    <p>¿Te gustó este portafolio?
+                        <small id="ratingSummary">@if ($rating['total'] > 0){{ number_format($rating['average'], 1) }} de 5 · {{ $rating['total'] }} {{ $rating['total'] === 1 ? 'voto' : 'votos' }}@else Sé el primero en calificar @endif</small>
+                    </p>
+                    <div class="stars {{ $rating['hasVoted'] ? 'locked' : '' }}" role="group" aria-label="Calificación">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <button class="star {{ $rating['hasVoted'] && $i <= $rating['myStars'] ? 'on' : '' }}" type="button" data-star="{{ $i }}" aria-label="{{ $i }} {{ $i === 1 ? 'estrella' : 'estrellas' }}">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                            </button>
+                        @endfor
+                    </div>
+                    <p class="rating-msg" id="ratingMsg" role="status" aria-live="polite">@if ($rating['hasVoted'])¡Gracias por tu calificación!@endif</p>
+                </div>
+
+                <footer class="foot">
+                    <nav aria-label="Redes sociales">
+                        @foreach ($p['social'] as $label => $url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener">{{ $label }}</a>
+                        @endforeach
+                    </nav>
+                    <p>© {{ date('Y') }} {{ $profile['name'] }} · Hecho con Laravel</p>
+                </footer>
+            </section>
+        </article>
+    </main>
+
+    {{-- ============ COLUMNA DERECHA: SISTEMAS ============ --}}
+    <aside class="side-r" id="sistemas" data-section aria-label="Sistemas que desarrollé para empresas particulares">
+        <div>
+            <p class="sys-title">@include('partials.icon', ['n' => 'grid'])Sistemas que desarrollé para empresas particulares</p>
+            <p class="sys-sub">Haz clic para ver sus capturas.</p>
+        </div>
+        <div class="sys-tools">
+            <label for="sysSearch" class="sr-only">Buscar sistema</label>
+            <div class="sq-wrap">
+                <span style="color:var(--muted-2)">@include('partials.icon', ['n' => 'search'])</span>
+                <input id="sysSearch" class="sq" type="search" placeholder="Buscar sistema…" autocomplete="off">
+            </div>
+            <div class="fchips" role="group" aria-label="Filtrar por tipo">
+                @foreach ($p['system_filters'] as $key => $label)
+                    <button class="fchip {{ $key === 'todos' ? 'is-on' : '' }}" type="button" data-filter="{{ $key }}" aria-pressed="{{ $key === 'todos' ? 'true' : 'false' }}">{{ $label }}</button>
+                @endforeach
+            </div>
+            <p class="sys-count" id="sysCount" aria-live="polite">{{ $systems->count() }} {{ $systems->count() === 1 ? 'sistema' : 'sistemas' }}</p>
+        </div>
+        <div class="sys-empty" id="sysEmpty">No hay sistemas con ese filtro.<br><button type="button" id="sysReset">Ver todos</button></div>
+
+        <div class="minis" id="sysList">
+            @foreach ($systems as $s)
+                <button class="shot" type="button" data-sys="{{ $s['id'] }}" data-cat="{{ $s['category'] }}" data-search="{{ \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($s['name'] . ' ' . $s['type'] . ' ' . $s['tags'])) }}" style="--accent:{{ $s['accent'] }}" aria-label="Ver capturas: {{ $s['name'] }} ({{ $s['type'] }})">
+                    <span class="shot-frame">
+                        @if (count($s['images']))
+                            <img src="{{ $s['images'][0] }}" alt="" loading="lazy">
+                        @else
+                            <span class="mock-bar" aria-hidden="true"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span>
+                            <span class="mock" aria-hidden="true">
+                                <span class="mock-side"><i></i><i></i><i></i></span>
+                                <span class="mock-main"><span class="mock-h"></span><span class="mock-chart"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:88%"></i></span></span>
+                            </span>
+                        @endif
+                        <span class="shot-zoom">@include('partials.icon', ['n' => 'expand', 's' => 11, 'w' => 2.2])Ver</span>
+                    </span>
+                    <span class="shot-body">
+                        <span class="shot-type">{{ $s['type'] }}</span>
+                        <span class="shot-name">{{ $s['name'] }}</span>
+                    </span>
+                </button>
+            @endforeach
+        </div>
+
+        <div class="cta-box">
+            <p>¿Tienes un proyecto?</p>
+            <p>Backend, IA o automatización.</p>
+            <a href="#contacto">Escríbeme</a>
+        </div>
+    </aside>
+</div>
+
+{{-- ============ GALERÍA ============ --}}
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbName" hidden>
+    <div class="lb-box" id="lbBox">
+        <div class="lb-head">
+            <div style="min-width:0"><span class="lb-type" id="lbType"></span><span class="lb-name" id="lbName"></span></div>
+            <div class="lb-tools"><span id="lbCounter"></span><button class="lb-close" type="button" id="lbClose" aria-label="Cerrar galería">@include('partials.icon', ['n' => 'close', 's' => 18, 'w' => 2.2])</button></div>
+        </div>
+        <div class="lb-stage" id="lbStage">
+            <button class="lb-nav prev" type="button" id="lbPrev" aria-label="Captura anterior">@include('partials.icon', ['n' => 'left', 's' => 20, 'w' => 2.4])</button>
+            <button class="lb-nav next" type="button" id="lbNext" aria-label="Captura siguiente">@include('partials.icon', ['n' => 'right', 's' => 20, 'w' => 2.4])</button>
+        </div>
+        <div class="lb-foot">
+            <div style="min-width:0"><span class="lb-desc" id="lbDesc"></span><span class="lb-tags" id="lbTags"></span></div>
+            <div class="lb-dots" id="lbDots"></div>
+        </div>
+    </div>
+</div>
+
+{{-- ============ WHATSAPP FLOTANTE ============ --}}
+<div class="wa-float">
+    <div class="wa-tip" id="waTip" role="status">
+        <button class="wa-tip-close" type="button" id="waTipClose" aria-label="Cerrar aviso">×</button>
+        <b>¿Hablamos por WhatsApp?</b>Respondo rápido a tus consultas.
+    </div>
+    <a class="wa-btn" href="{{ $whatsappUrl }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al {{ $profile['phone'] }}">
+        @include('partials.icon', ['n' => 'chat', 's' => 30, 'w' => 1.8])
+    </a>
+</div>
+
+<script type="application/json" id="systemsData">@json($systems)</script>
+<script>window.PORTFOLIO = { rateUrl: @json(route('portfolio.rate')) };</script>
+@endsection

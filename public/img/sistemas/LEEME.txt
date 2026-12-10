@@ -1,0 +1,8 @@
+Coloca aquí las capturas de tus sistemas (JPG, PNG o WebP).
+Ejemplo: public/img/sistemas/inventario-1.jpg
+
+Luego agrégalas en config/portfolio.php, dentro de 'systems', así:
+'images' => ['img/sistemas/inventario-1.jpg', 'img/sistemas/inventario-2.jpg'],
+
+Recomendado: 1600 x 900 px (16:9) y menos de 400 KB por imagen.
+Usa datos de prueba: tapa nombres de clientes, montos y documentos.

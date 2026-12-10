@@ -1,0 +1,182 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Contenido del portafolio
+|--------------------------------------------------------------------------
+| Todo el texto del portafolio vive aquí. Edita este archivo para cambiar
+| tu información sin tocar las vistas.
+*/
+
+return [
+
+    'profile' => [
+        'name'      => 'Raúl Evangelista',
+        'full_name' => 'Raúl Yhampiher Evangelista Sifuentes',
+        'initials'  => 'RE',
+        'headline'  => 'Ingeniero de Sistemas · Backend e IA. Desarrollo sistemas a medida para empresas de cualquier rubro.',
+        'summary'   => 'Desarrollador de software con experiencia en <strong>sistemas a medida</strong>, integración de APIs y automatización de procesos. Actualmente me enfoco en soluciones con <strong>Inteligencia Artificial</strong>.',
+        'location'  => 'Lima, Perú',
+        'email'     => env('PORTFOLIO_EMAIL', 'macroinformaticaedu@gmail.com'),
+        'phone'     => '+51 989 855 739',
+        'cv'        => 'cv/CV_Raul_Evangelista_Sifuentes.pdf',
+        'years'     => 4,   // "4+ años"
+        'companies' => 6,   // "06 empresas"
+    ],
+
+    'social' => [
+        'LinkedIn' => 'https://www.linkedin.com/in/yhampiher/',
+        'GitHub'   => 'https://github.com/macroinformatica',
+        'YouTube'  => 'https://www.youtube.com/@macroinformaticaedu',
+        'TikTok'   => 'https://www.tiktok.com/@macro_informaticaedu',
+        'Facebook' => 'https://www.facebook.com/Macroinformaticaedu/',
+    ],
+
+    // Número de WhatsApp en formato internacional, solo dígitos.
+    'whatsapp' => [
+        'number'  => env('WHATSAPP_NUMBER', '51989855739'),
+        'message' => 'Hola Raúl, vi tu portafolio y me gustaría conversar sobre un proyecto.',
+    ],
+
+    // Correo que recibe los mensajes del formulario de contacto.
+    'contact' => [
+        'mail_to' => env('CONTACT_MAIL_TO', env('PORTFOLIO_EMAIL', 'macroinformaticaedu@gmail.com')),
+        'topics'  => [
+            'Sistema web a medida',
+            'Solución con Inteligencia Artificial',
+            'Automatización de procesos',
+            'Integración de APIs / pagos',
+            'Oferta laboral',
+            'Otro',
+        ],
+    ],
+
+    // Lenguajes y tecnologías: [nombre, iniciales, color de texto, color de fondo]
+    'skills' => [
+        ['Python',     'Py',  '#1D4ED8', '#EFF6FF'],
+        ['PHP',        'PHP', '#4338CA', '#EEF2FF'],
+        ['TypeScript', 'TS',  '#1E5FA8', '#EFF6FF'],
+        ['Laravel',    'Lv',  '#D42A02', '#FFF1EC'],
+        ['React',      'Re',  '#0E7490', '#ECFEFF'],
+        ['Node.js',    'Nd',  '#15803D', '#F0FDF4'],
+        ['MySQL',      'SQL', '#0E7490', '#F0F9FF'],
+        ['LangChain',  'LC',  '#0F766E', '#F0FDFA'],
+        ['n8n',        'n8n', '#BE123C', '#FFF1F2'],
+    ],
+
+    'terminal' => [
+        'python  php  typescript  sql',
+        'laravel  livewire  react  node.js',
+        'mysql  postgresql  pinecone  weaviate  chroma',
+        'langchain  rag  n8n  selenium  power-bi  git',
+    ],
+
+    'steps' => [
+        ['Levantamiento de requerimientos', 'Entiendo el proceso del negocio antes de escribir una línea de código.'],
+        ['Arquitectura y base de datos', 'Modelo MySQL/PostgreSQL y, si hay IA, la base vectorial adecuada.'],
+        ['Desarrollo e integraciones', 'Laravel o Python, APIs, webhooks, pasarelas de pago y automatización.'],
+        ['Despliegue con rendimiento y seguridad', 'Cuido cada capa hasta que el sistema está en producción.'],
+    ],
+
+    // Experiencia laboral (tomada del CV). 'current' => true marca el trabajo actual.
+    'experience' => [
+        [
+            'year' => '2026', 'duration' => '11 meses', 'current' => true, 'badge' => 'Actual',
+            'role' => 'Analista Programador', 'company' => 'INTERMET S.A.C. – EXPOCOBRE',
+            'short' => 'INTERMET – EXPOCOBRE',
+            'period' => 'Enero 2026 – Actualidad', 'location' => 'Santiago de Surco, Lima',
+            'functions' => [
+                'Diseñé e integré APIs RESTful y microservicios con Mercado Pago, GoHighLevel CRM y WhatsApp Business (AiSensy) para automatizar transacciones, gestión de leads y campañas masivas con alta disponibilidad.',
+                'Automaticé de principio a fin el flujo de lead, pago y credencial, con notificaciones por WhatsApp vía webhooks, eliminando tareas manuales del equipo comercial y operativo.',
+                'Desarrollé un sistema de credencialización y control de acceso con Python, LangChain y RAG, reduciendo significativamente los tiempos de procesamiento y validación de usuarios.',
+                'Coordiné con las áreas comercial y operativa para levantar requerimientos y convertirlos en soluciones técnicas.',
+            ],
+            'tags' => ['Python', 'LangChain', 'APIs REST', 'Webhooks'],
+        ],
+        [
+            'year' => '2026', 'duration' => '9 meses', 'current' => true, 'badge' => 'Medio tiempo',
+            'role' => 'Desarrollador Backend', 'company' => 'Consultores Internacionales en Minería y Proyectos',
+            'short' => 'Minería y Proyectos',
+            'period' => 'Marzo 2026 – Actualidad', 'location' => 'Santiago de Surco, Lima',
+            'functions' => [
+                'Desarrollé sistemas de gestión de eventos e integración de contactos con Python y CodeIgniter 4, con control de asistencia por QR, impresión térmica Brother y algoritmos de deduplicación.',
+                'Construí un escáner de tarjetas de presentación con Gemini AI para extracción automatizada de datos, validación y exportación masiva a Excel.',
+                'Gestioné la persistencia en bases de datos relacionales (MySQL, PostgreSQL) y vectoriales (Pinecone, Weaviate), optimizando los tiempos de respuesta en búsquedas semánticas.',
+            ],
+            'tags' => ['Python', 'CodeIgniter 4', 'Gemini AI', 'PostgreSQL'],
+        ],
+        [
+            'year' => '2025', 'duration' => '6 meses', 'current' => false, 'badge' => null,
+            'role' => 'Web Scraping y Automatización de Datos', 'company' => 'Grupo Éxitos E.I.R.L.',
+            'short' => 'Grupo Éxitos',
+            'period' => 'Julio 2025 – Diciembre 2025', 'location' => 'San Isidro, Lima',
+            'functions' => [
+                'Diseñé pipelines de extracción y procesamiento de datos web con Python (Requests, BeautifulSoup, Selenium) en Google Colab.',
+                'Limpié, normalicé y deduplicé datos con Pandas, almacenándolos en MySQL, PostgreSQL y Google Sheets y conectándolos a tableros de Power BI para el monitoreo de KPIs.',
+                'Documenté los flujos de extracción y transformación para facilitar su mantenimiento y reutilización.',
+            ],
+            'tags' => ['Python', 'Selenium', 'Pandas', 'Power BI'],
+        ],
+        [
+            'year' => '2025', 'duration' => '5 meses', 'current' => false, 'badge' => 'Remoto',
+            'role' => 'Desarrollador de Software', 'company' => 'Préstamos Relámpago',
+            'short' => 'Préstamos Relámpago',
+            'period' => 'Enero 2025 – Mayo 2025', 'location' => 'Saltillo, México',
+            'functions' => [
+                'Desarrollé de principio a fin un sistema web de gestión financiera en Laravel para el cobro de cuotas diarias, semanales y quincenales, incrementando en <strong>70%</strong> el control interno de cobranzas.',
+                'Diseñé la base de datos en MySQL para préstamos, cuotas, intereses y mora, e implementé módulos de clientes, préstamos, pagos y estados de cuenta con roles y permisos por usuario.',
+                'Automaticé la generación de contratos, cronogramas y reportes PDF, reduciendo en <strong>40%</strong> los tiempos de atención.',
+                'Desarrollé reportes de cobranza por cobrador, ruta y periodo para el seguimiento de pagos pendientes, desplegando mejoras de forma iterativa con el equipo de cobranza.',
+            ],
+            'tags' => ['Laravel', 'MySQL'],
+        ],
+        [
+            'year' => '2024', 'duration' => '7 meses', 'current' => false, 'badge' => 'Remoto',
+            'role' => 'Desarrollador de Software', 'company' => 'Servicios Financieros Súmate S.A.C.',
+            'short' => 'Súmate S.A.C.',
+            'period' => 'Mayo 2024 – Noviembre 2024', 'location' => 'Sechura, Piura',
+            'functions' => [
+                'Construí módulos de administración crediticia (backend y frontend) con Laravel, Livewire, WireUI, Tailwind CSS y Bootstrap, con parametrización dinámica de montos, tasas, plazos y asignación de asesores.',
+                'Desarrollé interfaces reactivas que agilizaron el registro y seguimiento de créditos sin recargas de página.',
+                'Modelé la base de datos en PostgreSQL e implementé roles y permisos (administrador, asesor, cajero).',
+            ],
+            'tags' => ['Laravel', 'Livewire', 'Tailwind CSS', 'PostgreSQL'],
+        ],
+        [
+            'year' => '2022', 'duration' => '2 años 3 meses', 'current' => false, 'badge' => null,
+            'role' => 'Desarrollador de Software', 'company' => 'Estudio Jurídico Chumbes Muñoz',
+            'short' => 'Estudio Chumbes Muñoz',
+            'period' => 'Enero 2022 – Marzo 2024', 'location' => 'Huacho, Lima',
+            'functions' => [
+                'Diseñé y construí de principio a fin una plataforma web legal en PHP y MySQL que centraliza expedientes y la trazabilidad de procesos judiciales, con acceso desde laptops y tablets.',
+                'Desarrollé módulos de seguimiento, alertas automatizadas y generación de documentos legales, reduciendo en <strong>30%</strong> los errores administrativos y los tiempos de redacción.',
+            ],
+            'tags' => ['PHP', 'MySQL'],
+        ],
+    ],
+
+    /*
+    | Sistemas que desarrollé para empresas particulares.
+    | 'category': web | ia | auto | datos | api
+    | 'images'  : rutas dentro de public/ (por ejemplo 'img/sistemas/inventario-1.jpg').
+    |             Si se deja vacío, se muestra una vista de ejemplo.
+    | TODO: reemplaza estos ejemplos por tus sistemas reales.
+    */
+    'systems' => [
+        ['name' => '[Nombre del sistema]', 'type' => 'Sistema web',         'category' => 'web',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#D42A02', 'images' => []],
+        ['name' => '[Nombre del sistema]', 'type' => 'Plataforma web',      'category' => 'web',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#1A5CDB', 'images' => []],
+        ['name' => '[Nombre del sistema]', 'type' => 'Solución con IA',     'category' => 'ia',    'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#0F766E', 'images' => []],
+        ['name' => '[Nombre del sistema]', 'type' => 'Automatización',      'category' => 'auto',  'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#BE123C', 'images' => []],
+        ['name' => '[Nombre del sistema]', 'type' => 'Dashboard',           'category' => 'datos', 'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#A16207', 'images' => []],
+        ['name' => '[Nombre del sistema]', 'type' => 'API e integraciones', 'category' => 'api',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#4338CA', 'images' => []],
+    ],
+
+    'system_filters' => [
+        'todos' => 'Todos',
+        'web'   => 'Web',
+        'ia'    => 'IA',
+        'auto'  => 'Automatización',
+        'datos' => 'Datos',
+        'api'   => 'APIs',
+    ],
+];

@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Rating extends Model
+{
+    protected $fillable = ['stars', 'voter_hash'];
+
+    protected $casts = ['stars' => 'integer'];
+}
