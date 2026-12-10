@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Nuevo mensaje del portafolio</title>
 </head>
-<body style="margin:0;padding:24px;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#111827">
+<body style="margin:0;padding:24px;background:#F3F4F6;font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;color:#111827">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB">
 <tr>
 <td style="padding:20px 24px;background:#111827;color:#FFFFFF">
