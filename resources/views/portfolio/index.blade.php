@@ -336,7 +336,7 @@
     <aside class="side-r" id="sistemas" data-section aria-label="Sistemas a medida para clientes">
         <div>
             <p class="sys-title">@include('partials.icon', ['n' => 'grid'])Sistemas a medida para clientes</p>
-            <p class="sys-sub">Proyectos independientes que diseñé y desarrollé de principio a fin. Haz clic para ver las capturas.</p>
+            <p class="sys-sub">Sistemas que diseñé y desarrollé de principio a fin. Haz clic para ver las capturas.</p>
         </div>
         <div class="sys-tools" @unless ($showTools) hidden @endunless>
             <label for="sysSearch" class="sr-only">Buscar sistema</label>
@@ -422,7 +422,7 @@
             <div>
                 <p class="eyebrow">Sistemas</p>
                 <h2 class="h2" id="syspTitle">Sistemas a medida para clientes</h2>
-                <p class="sysp-sub">Proyectos independientes que diseñé y desarrollé de principio a fin. Elige uno para ver sus capturas.</p>
+                <p class="sysp-sub">Sistemas que diseñé y desarrollé de principio a fin para empresas y clientes. Elige uno para ver sus capturas.</p>
             </div>
             <button class="ov-close" type="button" id="syspClose" aria-label="Cerrar">@include('partials.icon', ['n' => 'close', 's' => 18])</button>
         </div>

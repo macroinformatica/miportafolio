@@ -207,6 +207,22 @@ return [
             ],
         ],
         [
+            'name'        => 'Plataforma de Cursos Digitales InterMet',
+            'client'      => 'InterMet · Metalurgia y minería',
+            'type'        => 'E-commerce de cursos',
+            'category'    => 'web',
+            'description' => 'Plataforma de comercialización de cursos y congresos de metalurgia y minería que digitaliza toda la venta, desde que el cliente elige un curso hasta que recibe su acceso: catálogo de más de 180 cursos con buscador, filtros y paginación; pago con Niubiz mediante enlaces por curso; registro de pagos con validación automática de constancias por OCR (monto, número de operación, comercio y fecha) y detección de constancias duplicadas o editadas; cuentas de clientes con historial de pedidos; y panel administrativo por roles para verificar pagos, enviar accesos, ver reportes y actualizar el catálogo desde Google Sheets o Excel.',
+            'tags'        => 'Laravel 13 · PHP 8.3 · MySQL · JavaScript · Vite · Bootstrap 5 · Tesseract.js (OCR)',
+            'accent'      => '#1D4ED8',
+            'images'      => [
+                'img/sistemas/intermet-1.webp', // Programas de alta especialización
+                'img/sistemas/intermet-2.webp', // Catálogo de programas
+                'img/sistemas/intermet-3.webp', // Carrusel de programas
+                'img/sistemas/intermet-4.webp', // Detalle del programa
+                'img/sistemas/intermet-5.webp', // Cursos y congresos digitales
+            ],
+        ],
+        [
             'name'        => 'Sistema de Préstamos y Cobranzas',
             'client'      => 'PILAR ODRA S.A.C. · Nasca',
             'type'        => 'Sistema web',
