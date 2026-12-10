@@ -87,6 +87,22 @@ return [
         ['Despliegue con rendimiento y seguridad', 'Cuido cada capa hasta que el sistema está en producción.'],
     ],
 
+    // Metodologías de trabajo. 'logo' => archivo en public/img/metodologias (null = se muestra el nombre como logotipo).
+    'methods' => [
+        ['name' => 'Scrum', 'full' => 'Marco de trabajo ágil', 'logo' => 'img/metodologias/scrum-alliance.svg', 'logo_alt' => 'Scrum Alliance', 'wide' => true,
+         'text' => 'Organizo el trabajo en sprints cortos con entregas funcionales, seguimiento diario y revisión con el cliente al cierre de cada ciclo.',
+         'tags' => ['Sprints', 'Daily', 'Review', 'Retrospectiva']],
+        ['name' => 'XP', 'full' => 'Extreme Programming', 'logo' => null, 'logo_alt' => 'XP', 'wide' => false,
+         'text' => 'Código limpio y probado: pruebas automatizadas, refactorización continua, integración frecuente y entregas pequeñas.',
+         'tags' => ['TDD', 'Refactorización', 'Integración continua']],
+        ['name' => 'Metodología Ágil', 'full' => 'Manifiesto Ágil', 'logo' => 'img/metodologias/agile.svg', 'logo_alt' => 'Ágil', 'wide' => false,
+         'text' => 'Colaboración cercana con el cliente, respuesta rápida al cambio y software funcionando desde las primeras semanas.',
+         'tags' => ['Iterativo', 'Incremental', 'Feedback']],
+        ['name' => 'UWE', 'full' => 'UML-based Web Engineering', 'logo' => 'img/metodologias/uml.svg', 'logo_alt' => 'UML', 'wide' => false,
+         'text' => 'Modelo los sistemas web con UML antes de programar: requisitos, contenido, navegación y presentación.',
+         'tags' => ['Casos de uso', 'Navegación', 'Presentación']],
+    ],
+
     // Experiencia laboral (tomada del CV). 'current' => true marca el trabajo actual.
     'experience' => [
         [

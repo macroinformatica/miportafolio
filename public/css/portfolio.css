@@ -192,6 +192,19 @@ button { font: inherit; }
 .tech.is-launch .tech-n { color: #FFF; transition: color .25s ease .1s; }
 .tech.is-launch .tech-ic { background: #FFF; color: var(--brand); }
 .tech-ic { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: var(--brand-soft, #F3F4F6); color: var(--brand, #111827); transition: background .3s ease, color .3s ease; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 12px; font-weight: 700; }
+.methods { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.method { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #FFF; transition: border-color .25s ease, box-shadow .25s ease, translate .25s ease; }
+.method:hover { border-color: #D1D5DB; box-shadow: 0 12px 28px rgba(17, 24, 39, .07); translate: 0 -3px; }
+.method-logo { height: 44px; display: flex; align-items: center; margin-bottom: 6px; }
+.method-logo img { height: 40px; width: auto; max-width: 140px; object-fit: contain; }
+.method-logo.is-wide img { height: 42px; max-width: 160px; }
+.method-word { font-size: 34px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: #111827; }
+.method-names { display: flex; flex-direction: column; }
+.method-names b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.method-names small { font-size: 13px; color: var(--muted-2); }
+.method-text { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+.method-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.method-tags i { font-style: normal; font-size: 12px; font-weight: 500; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); color: var(--muted); }
 .tech-ic img { width: 24px; height: 24px; object-fit: contain; }
 .tech-n { font-size: 15px; font-weight: 600; }
 .terminal { margin-top: 18px; border-radius: 14px; overflow: hidden; background: #0F1117; border: 1px solid #1F2330; }
@@ -437,6 +450,7 @@ a.cinfo:hover { color: var(--ink); border-color: #D1D5DB; translate: 0 -2px; }
     .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
+    .methods { grid-template-columns: minmax(0, 1fr); }
     .role-sep { display: none; }
     .lead { text-align: left; }
     .role { gap: 4px 12px; }

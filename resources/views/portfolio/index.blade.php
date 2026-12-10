@@ -63,7 +63,7 @@
         <div class="side-group">
             <p class="side-title">Empezando</p>
             <a href="#intro" data-spy="intro">Introducción</a>
-            <a href="#perfil" data-spy="perfil">Perfil</a>
+            <a href="#metodologias" data-spy="metodologias">Metodologías</a>
             <a href="#stack" data-spy="stack">Stack técnico</a>
         </div>
         <div class="side-group">
@@ -150,20 +150,26 @@
 
             <hr class="divider">
 
-            {{-- Perfil --}}
-            <section id="perfil" data-section>
-                <h2 class="h2 reveal">Perfil</h2>
-                <p class="p reveal">{!! $profile['summary'] !!}</p>
-
-                <h3 style="margin:32px 0 0;font-size:20px;font-weight:600;letter-spacing:-.01em" class="reveal">Cómo trabajo</h3>
-                <ol class="steps reveal">
-                    @foreach ($p['steps'] as [$title, $text])
-                        <li class="step">
-                            <div class="step-rail"><span class="step-n">{{ $loop->iteration }}</span><span class="step-line"></span></div>
-                            <div class="step-body"><b>{{ $title }}</b><p>{{ $text }}</p></div>
+            {{-- Metodologías --}}
+            <section id="metodologias" data-section>
+                <h2 class="h2 reveal">Metodologías</h2>
+                <p class="p reveal">Cómo organizo cada proyecto, desde el análisis hasta la entrega.</p>
+                <ul class="methods reveal">
+                    @foreach ($p['methods'] as $m)
+                        <li class="method">
+                            <div class="method-logo{{ $m['wide'] ? ' is-wide' : '' }}">
+                                @if ($m['logo'])
+                                    <img src="{{ asset($m['logo']) }}" alt="{{ $m['logo_alt'] }}" loading="lazy">
+                                @else
+                                    <span class="method-word" aria-hidden="true">{{ $m['logo_alt'] }}</span>
+                                @endif
+                            </div>
+                            <div class="method-names"><b>{{ $m['name'] }}</b><small>{{ $m['full'] }}</small></div>
+                            <p class="method-text">{{ $m['text'] }}</p>
+                            <span class="method-tags">@foreach ($m['tags'] as $t)<i>{{ $t }}</i>@endforeach</span>
                         </li>
                     @endforeach
-                </ol>
+                </ul>
             </section>
 
             <hr class="divider">
