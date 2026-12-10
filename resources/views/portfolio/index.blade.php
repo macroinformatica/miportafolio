@@ -37,11 +37,12 @@
                 <span class="brand-pill">Portafolio</span>
             </a>
         </div>
-        <button class="search-btn" type="button" id="searchBtn" aria-label="Buscar sistemas">
+        <button class="search-btn" type="button" id="searchBtn" aria-label="Buscar en el portafolio" aria-haspopup="dialog">
             @include('partials.icon', ['n' => 'search'])
-            <span>Buscar sistemas…</span>
+            <span>Buscar en el portafolio…</span>
             <span class="kbd">Ctrl K</span>
         </button>
+        <button class="search-ic-btn" type="button" id="searchBtnMobile" aria-label="Buscar en el portafolio" aria-haspopup="dialog">@include('partials.icon', ['n' => 'search', 's' => 18])</button>
         <nav class="header-links" aria-label="Enlaces">
             <a href="{{ $p['social']['GitHub'] }}" target="_blank" rel="noopener">GitHub</a>
             <a href="{{ $p['social']['LinkedIn'] }}" target="_blank" rel="noopener">LinkedIn</a>
@@ -50,7 +51,7 @@
     </div>
     <nav class="tabs" aria-label="Secciones">
         <a href="#intro" data-spy="intro">Portafolio</a>
-        <a href="#sistemas" data-spy="sistemas">Sistemas</a>
+        <a href="#sistemas" data-open-panel>Sistemas</a>
         <a href="#experiencia" data-spy="experiencia">Experiencia</a>
         <a href="#contacto" data-spy="contacto">Contacto</a>
     </nav>
@@ -69,7 +70,7 @@
         <div class="side-group">
             <p class="side-title">Trayectoria</p>
             <a href="#experiencia" data-spy="experiencia">Experiencia laboral</a>
-            <a href="#sistemas">Sistemas a medida</a>
+            <a href="#sistemas" data-open-panel>Sistemas a medida</a>
         </div>
         <div class="side-group">
             <p class="side-title">Contacto</p>
@@ -412,6 +413,50 @@
     <a class="wa-btn" href="{{ $whatsappUrl }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al {{ $profile['phone'] }}">
         @include('partials.icon', ['n' => 'chat', 's' => 30, 'w' => 1.8])
     </a>
+</div>
+
+{{-- ============ PANEL DE SISTEMAS ============ --}}
+<div class="ov sysp" id="sysPanel" hidden role="dialog" aria-modal="true" aria-labelledby="syspTitle">
+    <div class="ov-box sysp-box">
+        <div class="sysp-head">
+            <div>
+                <p class="eyebrow">Sistemas</p>
+                <h2 class="h2" id="syspTitle">Sistemas a medida para clientes</h2>
+                <p class="sysp-sub">Proyectos independientes que diseñé y desarrollé de principio a fin. Elige uno para ver sus capturas.</p>
+            </div>
+            <button class="ov-close" type="button" id="syspClose" aria-label="Cerrar">@include('partials.icon', ['n' => 'close', 's' => 18])</button>
+        </div>
+        <div class="sysp-grid">
+            @foreach ($systems as $s)
+                <button type="button" class="sp-card" data-sys="{{ $s['id'] }}" style="--accent:{{ $s['accent'] }}" aria-label="Ver capturas: {{ $s['name'] }}">
+                    <span class="sp-img">
+                        @if (count($s['images']))<img src="{{ $s['images'][0] }}" alt="" loading="lazy">@endif
+                        <span class="shot-zoom">@include('partials.icon', ['n' => 'expand', 's' => 11, 'w' => 2.2])Ver capturas</span>
+                    </span>
+                    <span class="sp-body">
+                        <span class="shot-type">{{ $s['type'] }}</span>
+                        <b>{{ $s['name'] }}</b>
+                        <small>{{ $s['client'] }}</small>
+                        @if ($s['description'])<span class="sp-desc">{{ $s['description'] }}</span>@endif
+                        <span class="sp-count">{{ count($s['images']) }} {{ count($s['images']) === 1 ? 'captura' : 'capturas' }}</span>
+                    </span>
+                </button>
+            @endforeach
+        </div>
+    </div>
+</div>
+
+{{-- ============ BUSCADOR GENERAL (Ctrl + K) ============ --}}
+<div class="ov cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Buscar en el portafolio">
+    <div class="ov-box cmdk-box">
+        <label class="cmdk-input">
+            @include('partials.icon', ['n' => 'search', 's' => 18])
+            <input id="cmdkInput" type="text" placeholder="Busca sistemas, empresas, tecnologías…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list">
+            <kbd>Esc</kbd>
+        </label>
+        <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Resultados"></div>
+        <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div>
+    </div>
 </div>
 
 <script type="application/json" id="systemsData">@json($systems)</script>
