@@ -135,7 +135,7 @@
                                     <div class="socials">
                                         @foreach ($p['social_cards'] as $sc)
                                             <a class="soc" href="{{ $sc['url'] }}" target="_blank" rel="noopener" style="--brand:{{ $sc['color'] }};--brand-soft:{{ $sc['soft'] }}" aria-label="{{ $sc['name'] }}: {{ $sc['handle'] }} (se abre en otra pestaña)">
-                                                <span class="soc-ic">@include('partials.icon', ['n' => $sc['icon'], 's' => 20])</span>
+                                                <span class="soc-ic"><img src="{{ asset($sc['logo']) }}" alt="" width="24" height="24"></span>
                                                 <span class="soc-txt"><b>{{ $sc['name'] }}</b><small>{{ $sc['handle'] }}</small></span>
                                                 <span class="soc-go" aria-hidden="true">@include('partials.icon', ['n' => 'external', 's' => 14])</span>
                                             </a>
