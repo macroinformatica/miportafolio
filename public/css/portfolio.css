@@ -133,9 +133,10 @@ button { font: inherit; }
 .status { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--green); }
 .status i { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; animation: pulse 1.8s ease-out infinite; }
 .chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: #FFF; font-size: 13px; font-weight: 600; animation: pop .45s cubic-bezier(.2, .8, .2, 1) both; transition: border-color .25s ease, translate .25s ease, box-shadow .25s ease; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 9px; border: 1px solid var(--line); border-radius: 999px; background: #FFF; font-size: 13px; font-weight: 600; animation: pop .45s cubic-bezier(.2, .8, .2, 1) both; transition: border-color .25s ease, translate .25s ease, box-shadow .25s ease; }
 .chips li:hover { border-color: var(--c, #FF9A93); translate: 0 -4px 22px; box-shadow: 0 10px 22px color-mix(in srgb, var(--c, #FF2D20) 22%, transparent); }
-.chips li i { width: 8px; height: 8px; border-radius: 50%; }
+.chips li img { width: 18px; height: 18px; object-fit: contain; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.chips li:hover img { transform: scale(1.18) rotate(-6deg); }
 .socials { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .soc { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 14px 14px; border: 1px solid var(--line); border-radius: 16px; background: #FFF; color: var(--ink); text-decoration: none; box-shadow: 0 6px 16px rgba(17, 24, 39, .05); animation: pop .5s cubic-bezier(.2, .8, .2, 1) both; transition: translate .3s cubic-bezier(.2, .8, .2, 1), border-color .3s ease, box-shadow .3s ease; }
 .soc:nth-child(1) { animation-delay: 1.05s; } .soc:nth-child(2) { animation-delay: 1.15s; } .soc:nth-child(3) { animation-delay: 1.25s; }

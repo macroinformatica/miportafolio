@@ -125,8 +125,8 @@
                                 <div class="px-layer" style="--z:36px">
                                     <p class="label-up">Lenguajes y tecnologías</p>
                                     <ul class="chips">
-                                        @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
-                                            <li style="--c:{{ $fg }}"><i style="background:{{ $fg }}"></i>{{ $name }}</li>
+                                        @foreach ($p['skills'] as [$name, $abbr, $fg, $bg, $logo])
+                                            <li style="--c:{{ $fg }}"><img src="{{ asset($logo) }}" alt="" width="18" height="18">{{ $name }}</li>
                                         @endforeach
                                     </ul>
                                 </div>
