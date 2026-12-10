@@ -257,6 +257,7 @@
         lbBox.style.setProperty('--accent', sys.accent);
         $('#lbType').textContent = sys.type;
         $('#lbName').textContent = sys.name;
+        $('#lbClient').textContent = sys.client || '';
         $('#lbDesc').textContent = sys.description || '';
         $('#lbTags').textContent = sys.tags || '';
         // Calcula desde dónde "sale" la imagen (posición de la miniatura).
@@ -300,6 +301,17 @@
             if (sys) openLightbox(sys, el);
         });
     });
+    // Enlaces del menú izquierdo que abren directamente la galería de un sistema.
+    $$('[data-open-sys]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var id = a.getAttribute('data-open-sys');
+            var trigger = $('.shot[data-sys="' + id + '"]');
+            var sys = systems[parseInt(id, 10)];
+            if (sys && trigger) openLightbox(sys, trigger);
+        });
+    });
+
     if (lb) {
         $('#lbClose').addEventListener('click', closeLightbox);
         lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });

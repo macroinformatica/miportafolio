@@ -1,5 +1,5 @@
-@php($s = $s ?? 16)
-<svg width="{{ $s }}" height="{{ $s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $w ?? 2 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+@php($sz = (isset($s) && is_numeric($s)) ? $s : 16)
+<svg width="{{ $sz }}" height="{{ $sz }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $w ?? 2 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 @switch($n)
 @case('arrow')<path d="M5 12h14M13 6l6 6-6 6"/>@break
 @case('search')<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>@break

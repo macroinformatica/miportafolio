@@ -32,6 +32,7 @@ a { color: var(--red); }
 a:hover { color: #A82000; }
 button { font: inherit; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- Fondo: brillo y partículas ---------- */
@@ -258,6 +259,9 @@ a.cinfo:hover { color: var(--ink); border-color: #F5A48C; translate: 0 -2px; }
 .shot-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
 .shot-type { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, var(--red)); }
 .shot-name { font-family: var(--display); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.shot-client { font-size: 12px; font-weight: 600; color: var(--muted); }
+.shot-count { margin-top: 2px; font-size: 11px; color: var(--muted-2); }
+.lb-client { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .cta-box { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); display: flex; flex-direction: column; gap: 10px; }
 .cta-box p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted-2); }
 .cta-box p:first-child { font-size: 14px; font-weight: 600; color: var(--ink); }

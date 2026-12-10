@@ -163,12 +163,25 @@ return [
     | TODO: reemplaza estos ejemplos por tus sistemas reales.
     */
     'systems' => [
-        ['name' => '[Nombre del sistema]', 'type' => 'Sistema web',         'category' => 'web',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#D42A02', 'images' => []],
-        ['name' => '[Nombre del sistema]', 'type' => 'Plataforma web',      'category' => 'web',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#1A5CDB', 'images' => []],
-        ['name' => '[Nombre del sistema]', 'type' => 'Solución con IA',     'category' => 'ia',    'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#0F766E', 'images' => []],
-        ['name' => '[Nombre del sistema]', 'type' => 'Automatización',      'category' => 'auto',  'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#BE123C', 'images' => []],
-        ['name' => '[Nombre del sistema]', 'type' => 'Dashboard',           'category' => 'datos', 'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#A16207', 'images' => []],
-        ['name' => '[Nombre del sistema]', 'type' => 'API e integraciones', 'category' => 'api',   'description' => '[Qué hace el sistema, en una línea]', 'tags' => '[Tecnologías]', 'accent' => '#4338CA', 'images' => []],
+        [
+            'name'        => 'Sistema de Préstamos y Cobranzas',
+            'client'      => 'PILAR ODRA S.A.C. · Nasca',
+            'type'        => 'Sistema web',
+            'category'    => 'web',
+            'description' => 'Préstamos diarios, semanales, quincenales y mensuales, cobranza del día con filtros, pagos manuales, cajas y reportes en PDF y Excel.',
+            'tags'        => 'Laravel · MySQL · PDF · Excel',
+            'accent'      => '#1A5CDB',
+            'images'      => [
+                'img/sistemas/prestamos-1.webp', // Lista de préstamos y reportes
+                'img/sistemas/prestamos-2.webp', // Lista por cobrar del día
+                'img/sistemas/prestamos-3.webp', // Nuevo préstamo y tipos de plazo
+                'img/sistemas/prestamos-4.webp', // Confirmar pago manual
+                'img/sistemas/prestamos-5.webp', // Movimientos de caja
+                'img/sistemas/prestamos-6.webp', // Ingreso a caja
+                'img/sistemas/prestamos-7.webp', // Reporte PDF de cartera
+            ],
+        ],
+        // Agrega aquí tus próximos sistemas con la misma estructura.
     ],
 
     'system_filters' => [

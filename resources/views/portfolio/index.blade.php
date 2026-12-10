@@ -5,6 +5,7 @@
     $systems = collect($p['systems'])->values()->map(fn ($s, $i) => [
         'id'          => $i,
         'name'        => $s['name'],
+        'client'      => $s['client'] ?? '',
         'type'        => $s['type'],
         'category'    => $s['category'],
         'description' => $s['description'] ?? '',
@@ -13,6 +14,9 @@
         'images'      => collect($s['images'] ?? [])->map(fn ($img) => asset($img))->values()->all(),
     ]);
     $cvExists = is_file(public_path($profile['cv']));
+    $usedCats = $systems->pluck('category')->unique()->all();
+    $filters  = collect($p['system_filters'])->filter(fn ($label, $key) => $key === 'todos' || in_array($key, $usedCats, true));
+    $showTools = $systems->count() >= 3;
 @endphp
 
 @section('title', $profile['name'] . ' · Backend e IA')
@@ -64,9 +68,8 @@
         </div>
         <div class="side-group">
             <p class="side-title">Sistemas para empresas particulares</p>
-            @foreach ($p['system_filters'] as $key => $label)
-                @continue($key === 'todos')
-                <a href="#sistemas" data-filter-link="{{ $key }}">{{ $label === 'Web' ? 'Sistemas web' : ($label === 'IA' ? 'Soluciones con IA' : ($label === 'Datos' ? 'Dashboards y datos' : $label)) }}</a>
+            @foreach ($systems as $s)
+                <a href="#sistemas" data-open-sys="{{ $s['id'] }}">{{ $s['name'] }}</a>
             @endforeach
         </div>
         <div class="side-group">
@@ -327,14 +330,14 @@
             <p class="sys-title">@include('partials.icon', ['n' => 'grid'])Sistemas que desarrollé para empresas particulares</p>
             <p class="sys-sub">Haz clic para ver sus capturas.</p>
         </div>
-        <div class="sys-tools">
+        <div class="sys-tools" @unless ($showTools) hidden @endunless>
             <label for="sysSearch" class="sr-only">Buscar sistema</label>
             <div class="sq-wrap">
                 <span style="color:var(--muted-2)">@include('partials.icon', ['n' => 'search'])</span>
                 <input id="sysSearch" class="sq" type="search" placeholder="Buscar sistema…" autocomplete="off">
             </div>
             <div class="fchips" role="group" aria-label="Filtrar por tipo">
-                @foreach ($p['system_filters'] as $key => $label)
+                @foreach ($filters as $key => $label)
                     <button class="fchip {{ $key === 'todos' ? 'is-on' : '' }}" type="button" data-filter="{{ $key }}" aria-pressed="{{ $key === 'todos' ? 'true' : 'false' }}">{{ $label }}</button>
                 @endforeach
             </div>
@@ -344,7 +347,7 @@
 
         <div class="minis" id="sysList">
             @foreach ($systems as $s)
-                <button class="shot" type="button" data-sys="{{ $s['id'] }}" data-cat="{{ $s['category'] }}" data-search="{{ \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($s['name'] . ' ' . $s['type'] . ' ' . $s['tags'])) }}" style="--accent:{{ $s['accent'] }}" aria-label="Ver capturas: {{ $s['name'] }} ({{ $s['type'] }})">
+                <button class="shot" type="button" data-sys="{{ $s['id'] }}" data-cat="{{ $s['category'] }}" data-search="{{ \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($s['name'] . ' ' . $s['client'] . ' ' . $s['type'] . ' ' . $s['tags'])) }}" style="--accent:{{ $s['accent'] }}" aria-label="Ver capturas: {{ $s['name'] }} ({{ $s['type'] }})">
                     <span class="shot-frame">
                         @if (count($s['images']))
                             <img src="{{ $s['images'][0] }}" alt="" loading="lazy">
@@ -360,6 +363,8 @@
                     <span class="shot-body">
                         <span class="shot-type">{{ $s['type'] }}</span>
                         <span class="shot-name">{{ $s['name'] }}</span>
+                        @if ($s['client'])<span class="shot-client">{{ $s['client'] }}</span>@endif
+                        @if (count($s['images']) > 1)<span class="shot-count">{{ count($s['images']) }} capturas</span>@endif
                     </span>
                 </button>
             @endforeach
@@ -377,7 +382,7 @@
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbName" hidden>
     <div class="lb-box" id="lbBox">
         <div class="lb-head">
-            <div style="min-width:0"><span class="lb-type" id="lbType"></span><span class="lb-name" id="lbName"></span></div>
+            <div style="min-width:0"><span class="lb-type" id="lbType"></span><span class="lb-name" id="lbName"></span><span class="lb-client" id="lbClient"></span></div>
             <div class="lb-tools"><span id="lbCounter"></span><button class="lb-close" type="button" id="lbClose" aria-label="Cerrar galería">@include('partials.icon', ['n' => 'close', 's' => 18, 'w' => 2.2])</button></div>
         </div>
         <div class="lb-stage" id="lbStage">
