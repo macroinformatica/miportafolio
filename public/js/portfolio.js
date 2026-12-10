@@ -581,58 +581,115 @@
             getLayer().appendChild(t);
             t.animate([
                 { transform: 'translate(-50%, 14px) scale(.8)', opacity: 0 },
-                { transform: 'translate(-50%, 0) scale(1)', opacity: 1, offset: .25 },
-                { transform: 'translate(-50%, 0) scale(1)', opacity: 1, offset: .8 },
-                { transform: 'translate(-50%, -10px) scale(.95)', opacity: 0 }
-            ], { duration: 1300, easing: 'ease-out', fill: 'both' });
-            setTimeout(function () { t.remove(); }, 1350);
+                { transform: 'translate(-50%, 0) scale(1)', opacity: 1 }
+            ], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+            return t;
         }
+        function hideToast(t) {
+            if (!t) return;
+            var a = t.animate([{ opacity: 1, transform: 'translate(-50%, 0) scale(1)' }, { opacity: 0, transform: 'translate(-50%, -8px) scale(.95)' }],
+                { duration: 220, easing: 'ease-in', fill: 'forwards' });
+            a.onfinish = function () { t.remove(); };
+        }
+        function info(card) {
+            var small = card.querySelector('.soc-txt small');
+            if (small && !card._handle) card._handle = small.textContent;
+            return {
+                brand: getComputedStyle(card).getPropertyValue('--brand').trim() || '#111827',
+                name: (card.querySelector('.soc-txt b') || {}).textContent || '',
+                small: small, ic: card.querySelector('.soc-ic'), rc: card.getBoundingClientRect()
+            };
+        }
+        function getFill(card) {
+            if (!card._fill) { card._fill = document.createElement('span'); card._fill.className = 'soc-fill'; card.insertBefore(card._fill, card.firstChild); }
+            return card._fill;
+        }
+        function placeFill(fill, rc, x, y) {
+            var fx = Math.max(0, Math.min(rc.width, x - rc.left)), fy = Math.max(0, Math.min(rc.height, y - rc.top));
+            fill.style.setProperty('--fx', (fx / rc.width * 100) + '%');
+            fill.style.setProperty('--fy', (fy / rc.height * 100) + '%');
+            return Math.hypot(Math.max(fx, rc.width - fx), Math.max(fy, rc.height - fy)) / 5 + 2;
+        }
+        function spinIcon(ic, big) {
+            if (!ic) return;
+            ic.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-14deg) scale(.85)', offset: .2 }, { transform: 'rotate(360deg) scale(' + (big ? 1.22 : 1.15) + ')', offset: .7 }, { transform: 'rotate(360deg) scale(1)' }],
+                { duration: 760, easing: 'cubic-bezier(.3,.6,.2,1)' });
+        }
+        function burstFrom(ic, x, y, brand) {
+            if (ic) { var ri = ic.getBoundingClientRect(); burst(ri.left + ri.width / 2, ri.top + ri.height / 2, brand); }
+            else burst(x, y, brand);
+        }
+
+        /* Mouse: el efecto aparece al pasar por encima */
+        function enter(card, e) {
+            var d = info(card), fill = getFill(card);
+            card._hot = true;
+            var reach = placeFill(fill, d.rc, e.clientX, e.clientY);
+            if (card._fillAnim) card._fillAnim.cancel();
+            card._fillAnim = fill.animate([{ transform: 'scale(0)' }, { transform: 'scale(' + reach + ')' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+            card.classList.add('is-launch');
+            if (d.small) d.small.textContent = 'Clic para visitar';
+            spinIcon(d.ic, false);
+            var now = Date.now();
+            if (!card._lastBurst || now - card._lastBurst > 900) { card._lastBurst = now; burstFrom(d.ic, e.clientX, e.clientY, d.brand); }
+            hideToast(card._toast);
+            card._toast = toast(card, 'Visitar mi ' + d.name + ' ↗', d.brand);
+        }
+        function leave(card, e) {
+            if (!card._hot) return;
+            card._hot = false;
+            var d = info(card), fill = getFill(card);
+            var reach = placeFill(fill, d.rc, e.clientX, e.clientY);
+            if (card._fillAnim) card._fillAnim.cancel();
+            card._fillAnim = fill.animate([{ transform: 'scale(' + reach + ')' }, { transform: 'scale(0)' }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+            card.classList.remove('is-launch');
+            if (d.small) d.small.textContent = card._handle;
+            hideToast(card._toast); card._toast = null;
+        }
+
+        /* Táctil (sin hover): efecto completo al tocar y luego abre */
+        function launch(card, e) {
+            var d = info(card), fill = getFill(card), url = card.href;
+            var reach = placeFill(fill, d.rc, e.clientX || d.rc.left + d.rc.width / 2, e.clientY || d.rc.top + d.rc.height / 2);
+            var bar = document.createElement('span'); bar.className = 'soc-bar'; card.appendChild(bar);
+            card.classList.add('is-launch');
+            if (d.small) d.small.textContent = 'Abriendo…';
+            if (card._fillAnim) card._fillAnim.cancel();
+            card._fillAnim = fill.animate([{ transform: 'scale(0)' }, { transform: 'scale(' + reach + ')' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+            bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 680, delay: 80, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+            card.animate([{ scale: '1' }, { scale: '.94', offset: .18 }, { scale: '1.05', offset: .55 }, { scale: '1' }], { duration: 650, easing: 'ease-out' });
+            spinIcon(d.ic, true);
+            burstFrom(d.ic, e.clientX, e.clientY, d.brand);
+            var t = toast(card, 'Abriendo ' + d.name + ' ↗', d.brand);
+            setTimeout(function () { openLink(url); }, 720);
+            setTimeout(function () {
+                hideToast(t);
+                card._fillAnim = fill.animate([{ opacity: 1, transform: 'scale(' + reach + ')' }, { opacity: 0, transform: 'scale(' + reach + ')' }], { duration: 350, fill: 'forwards' });
+                card._fillAnim.onfinish = function () { if (card._fillAnim) card._fillAnim.cancel(); };
+                bar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { bar.remove(); };
+                card.classList.remove('is-launch');
+                if (d.small) d.small.textContent = card._handle;
+            }, 1250);
+        }
+
+        window.addEventListener('scroll', function () {
+            cards.forEach(function (c) { if (c._toast) { hideToast(c._toast); c._toast = null; } });
+        }, { passive: true });
         cards.forEach(function (card) {
+            if (reduceMotion || !card.animate) return; // sin animaciones: enlace normal
+            card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') enter(card, e); });
+            card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') leave(card, e); });
             card.addEventListener('click', function (e) {
-                if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // pestaña manual: comportamiento normal
-                var url = card.href;
-                if (reduceMotion || !card.animate) return; // sin animaciones: abre directo
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+                if (card._hot) {
+                    // con mouse el efecto ya se vio: pequeño "pulso" y se abre al instante
+                    card.animate([{ scale: '1' }, { scale: '.95', offset: .35 }, { scale: '1' }], { duration: 280, easing: 'ease-out' });
+                    var d = info(card); burstFrom(d.ic, e.clientX, e.clientY, d.brand);
+                    return; // el enlace abre normal en otra pestaña
+                }
                 e.preventDefault();
                 if (card.classList.contains('is-launch')) return;
-                var brand = getComputedStyle(card).getPropertyValue('--brand').trim() || '#111827';
-                var name = (card.querySelector('.soc-txt b') || {}).textContent || '';
-                var small = card.querySelector('.soc-txt small');
-                var handle = small ? small.textContent : '';
-                var rc = card.getBoundingClientRect();
-                var fx = e.clientX ? e.clientX - rc.left : rc.width / 2;
-                var fy = e.clientY ? e.clientY - rc.top : rc.height / 2;
-
-                var fill = document.createElement('span'); fill.className = 'soc-fill';
-                fill.style.setProperty('--fx', (fx / rc.width * 100) + '%');
-                fill.style.setProperty('--fy', (fy / rc.height * 100) + '%');
-                var bar = document.createElement('span'); bar.className = 'soc-bar';
-                card.appendChild(fill); card.appendChild(bar);
-                card.classList.add('is-launch');
-                if (small) small.textContent = 'Abriendo…';
-
-                var reach = Math.hypot(Math.max(fx, rc.width - fx), Math.max(fy, rc.height - fy)) / 5 + 2;
-                fill.animate([{ transform: 'scale(0)' }, { transform: 'scale(' + reach + ')' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
-                bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 680, delay: 80, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
-                card.animate([{ scale: '1' }, { scale: '.94', offset: .18 }, { scale: '1.05', offset: .55 }, { scale: '1' }], { duration: 650, easing: 'ease-out' });
-                var ic = card.querySelector('.soc-ic');
-                if (ic) {
-                    ic.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-14deg) scale(.85)', offset: .2 }, { transform: 'rotate(360deg) scale(1.22)', offset: .7 }, { transform: 'rotate(360deg) scale(1)' }],
-                        { duration: 760, easing: 'cubic-bezier(.3,.6,.2,1)' });
-                    var ri = ic.getBoundingClientRect();
-                    burst(ri.left + ri.width / 2, ri.top + ri.height / 2, brand);
-                } else {
-                    burst(e.clientX, e.clientY, brand);
-                }
-                toast(card, 'Abriendo ' + name + ' ↗', brand);
-
-                setTimeout(function () { openLink(url); }, 720);
-                setTimeout(function () {
-                    var out = fill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
-                    bar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-                    card.classList.remove('is-launch');
-                    if (small) small.textContent = handle;
-                    out.onfinish = function () { fill.remove(); bar.remove(); };
-                }, 1250);
+                launch(card, e);
             });
         });
     })();
