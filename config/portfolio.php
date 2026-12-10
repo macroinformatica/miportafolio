@@ -165,7 +165,7 @@ return [
     ],
 
     /*
-    | Sistemas que desarrollé para empresas particulares.
+    | Sistemas a medida para clientes (proyectos independientes).
     | 'category': web | ia | auto | datos | api
     | 'images'  : rutas dentro de public/ (por ejemplo 'img/sistemas/inventario-1.jpg').
     |             Si se deja vacío, se muestra una vista de ejemplo.
