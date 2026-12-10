@@ -93,7 +93,7 @@
             <section id="intro" data-section>
                 <p class="eyebrow fx-up">Empezando</p>
                 <div class="h1-wrap">
-                    <h1 class="h1 fx-up d1">Hola, soy {{ $profile['name'] }}</h1>
+                    <h1 class="h1 fx-up d1">Hola, soy {{ $profile['full_name'] }}</h1>
                     <div class="sticker" aria-hidden="true">
                         <div class="sticker-bg"></div>
                         <p class="sticker-txt"><small>Backend</small><b>+ IA</b></p>
