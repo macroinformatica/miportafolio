@@ -148,10 +148,11 @@
             card.style.setProperty('--sy', (sp * -18).toFixed(1) + 'px');
             card.style.setProperty('--gx', gx.toFixed(1) + '%');
             card.style.setProperty('--gy', gy.toFixed(1) + '%');
+            var amp = window.innerWidth < 860 ? 24 : 110; // en celular el movimiento es más suave para no tapar el texto
             for (var i = 0; i < decos.length; i++) {
                 var d = parseFloat(decos[i].getAttribute('data-depth')) || .5;
                 decos[i].style.setProperty('--dx', (c.mx * -46 * d).toFixed(1) + 'px');
-                decos[i].style.setProperty('--dy', (sp * 110 * d + c.my * -46 * d).toFixed(1) + 'px');
+                decos[i].style.setProperty('--dy', (sp * amp * d + c.my * -46 * d).toFixed(1) + 'px');
             }
             var moving = Math.abs(t.rx - c.rx) > .02 || Math.abs(t.ry - c.ry) > .02 || Math.abs(t.mx - c.mx) > .002 || Math.abs(t.my - c.my) > .002;
             if (moving || now - lastScroll < 200) requestAnimationFrame(frame);

@@ -20,7 +20,7 @@
 @endphp
 
 @section('title', $profile['name'] . ' · Backend e IA')
-@section('description', strip_tags($profile['headline']))
+@section('description', $profile['role'].' · '.strip_tags($profile['headline']))
 
 @section('content')
 <div class="bg-glow" aria-hidden="true"></div>
@@ -99,6 +99,11 @@
                         <p class="sticker-txt"><small>Backend</small><b>+ IA</b></p>
                     </div>
                 </div>
+                <p class="role fx-up d2">
+                    <span class="role-t">{{ $profile['role'] }}</span>
+                    <span class="role-sep" aria-hidden="true">|</span>
+                    <span class="role-exp">{{ $profile['experience_badge'] }}</span>
+                </p>
                 <p class="lead fx-up d2">{{ $profile['headline'] }}</p>
 
                 <div class="px-stage fx-up d4" id="pxStage">
