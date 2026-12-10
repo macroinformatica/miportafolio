@@ -241,6 +241,22 @@ return [
             ],
         ],
         [
+            'name'        => 'Sistema para Bares y Discotecas',
+            'client'      => 'Inversiones Aventura',
+            'type'        => 'Punto de venta',
+            'category'    => 'web',
+            'description' => 'Sistema POS para bares, discotecas y night clubs: los mozos toman pedidos desde la tablet o el celular (con o sin anfitriona y su recargo), la barra los recibe en vivo con sonido y los marca como listos, y el flujo sigue hasta el cobro. Incluye caja con apertura, Corte X y cierre por efectivo, tarjeta y Yape/Plin, gastos y devoluciones de la noche, comisiones de anfitrionas por día y semana, control de inventario y facturación electrónica (boletas SUNAT).',
+            'tags'        => 'POS · Caja · Inventario · Facturación electrónica',
+            'accent'      => '#DB2777',
+            'images'      => [
+                'img/sistemas/bar-1.webp', // Mozo: tomar pedido
+                'img/sistemas/bar-2.webp', // Pedidos y cobros en vivo
+                'img/sistemas/bar-3.webp', // Barman: pedidos por preparar
+                'img/sistemas/bar-4.webp', // Caja
+                'img/sistemas/bar-5.webp', // Comisiones de anfitrionas
+            ],
+        ],
+        [
             'name'        => 'Sistema de Gestión Hotelera',
             'client'      => 'Hotel Los Ciruelos · Zúñiga, Cañete',
             'type'        => 'Sistema web',
