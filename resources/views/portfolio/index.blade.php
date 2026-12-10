@@ -101,19 +101,6 @@
                 </div>
                 <p class="lead fx-up d2">{{ $profile['headline'] }}</p>
 
-                <div class="cards-2 fx-up d3">
-                    <a href="#sistemas" class="card-link">
-                        <span class="card-ic">@include('partials.icon', ['n' => 'monitor', 's' => 20])</span>
-                        <span class="card-t">Ver sistemas <span class="arr" aria-hidden="true">→</span></span>
-                        <span class="card-d">Sistemas web, IA y automatización hechos a medida.</span>
-                    </a>
-                    <a href="{{ $cvExists ? asset($profile['cv']) : '#contacto' }}" class="card-link" @if ($cvExists) download @endif>
-                        <span class="card-ic">@include('partials.icon', ['n' => 'download', 's' => 20])</span>
-                        <span class="card-t">Descargar CV <span class="arr" aria-hidden="true">→</span></span>
-                        <span class="card-d">Mi experiencia completa en PDF, lista para tu proceso de selección.</span>
-                    </a>
-                </div>
-
                 <div class="window fx-up d4">
                     <div class="window-bar">
                         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
