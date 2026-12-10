@@ -511,4 +511,129 @@
             try { sessionStorage.setItem('waTipSeen', '1'); } catch (err) {}
         });
     }
+
+    /* ---------- Redes sociales: efecto al hacer clic y luego abrir el enlace ---------- */
+    (function () {
+        var cards = document.querySelectorAll('.soc');
+        if (!cards.length) return;
+        var layer = null;
+        setTimeout(function () { getLayer(); }, 0); // se crea antes del primer clic para evitar parpadeos
+        function getLayer() {
+            if (!layer) { layer = document.createElement('div'); layer.className = 'fx-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer); }
+            return layer;
+        }
+        function openLink(url) {
+            var w = window.open(url, '_blank');
+            if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+        }
+        var cv = null, ctx = null, parts = [], rings = [], running = false, last = 0;
+        function setupCanvas() {
+            var L = getLayer();
+            if (!cv) { cv = document.createElement('canvas'); cv.className = 'fx-canvas'; L.appendChild(cv); ctx = cv.getContext('2d'); }
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function tick(now) {
+            var dt = Math.min(40, now - (last || now)); last = now;
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            rings = rings.filter(function (r) {
+                r.t += dt; if (r.t < 0) return true;
+                var k = Math.min(1, r.t / r.dur), e = 1 - Math.pow(1 - k, 3);
+                ctx.globalAlpha = 1 - k; ctx.strokeStyle = r.c; ctx.lineWidth = 4 * (1 - k) + 1;
+                ctx.beginPath(); ctx.arc(r.x, r.y, 10 + e * r.max, 0, Math.PI * 2); ctx.stroke();
+                return k < 1;
+            });
+            parts = parts.filter(function (q) {
+                q.t += dt; var k = q.t / q.life; if (k >= 1) return false;
+                var f = Math.pow(.9, dt / 16);
+                q.vx *= f; q.vy = q.vy * f + .018 * dt; q.x += q.vx * dt / 16; q.y += q.vy * dt / 16; q.r += q.vr * dt / 16;
+                var sc = k < .15 ? .3 + k / .15 * .7 : 1 - (k - .15) * .7;
+                ctx.globalAlpha = k > .6 ? 1 - (k - .6) / .4 : 1;
+                ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.scale(sc, sc);
+                if (q.shape === 1) { ctx.fillStyle = q.c; ctx.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .6); }
+                else if (q.shape === 2) { ctx.fillStyle = '#FFF'; ctx.strokeStyle = q.c; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, q.s / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+                else { ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(0, 0, q.s / 2, 0, Math.PI * 2); ctx.fill(); }
+                ctx.restore();
+                return true;
+            });
+            ctx.globalAlpha = 1;
+            if (parts.length || rings.length) requestAnimationFrame(tick);
+            else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+        }
+        function burst(x, y, brand) {
+            if (!running) setupCanvas();
+            rings.push({ x: x, y: y, t: 0, dur: 700, max: 70, c: brand }, { x: x, y: y, t: -130, dur: 800, max: 110, c: brand });
+            var n = 30;
+            for (var k = 0; k < n; k++) {
+                var ang = (Math.PI * 2 * k) / n + (Math.random() - .5) * .45;
+                var sp = 6 + Math.random() * 7;
+                parts.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1.5, s: 6 + Math.random() * 7, shape: k % 3,
+                    r: Math.random() * 6, vr: (Math.random() - .5) * .4, t: 0, life: 850 + Math.random() * 400, c: brand });
+            }
+            if (!running) { running = true; last = 0; requestAnimationFrame(tick); }
+        }
+        function toast(card, text, brand) {
+            var rc = card.getBoundingClientRect();
+            var t = document.createElement('span'); t.className = 'fx-toast'; t.textContent = text;
+            t.style.setProperty('--brand', brand);
+            t.style.left = (rc.left + rc.width / 2) + 'px'; t.style.top = (rc.top - 46) + 'px';
+            getLayer().appendChild(t);
+            t.animate([
+                { transform: 'translate(-50%, 14px) scale(.8)', opacity: 0 },
+                { transform: 'translate(-50%, 0) scale(1)', opacity: 1, offset: .25 },
+                { transform: 'translate(-50%, 0) scale(1)', opacity: 1, offset: .8 },
+                { transform: 'translate(-50%, -10px) scale(.95)', opacity: 0 }
+            ], { duration: 1300, easing: 'ease-out', fill: 'both' });
+            setTimeout(function () { t.remove(); }, 1350);
+        }
+        cards.forEach(function (card) {
+            card.addEventListener('click', function (e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // pestaña manual: comportamiento normal
+                var url = card.href;
+                if (reduceMotion || !card.animate) return; // sin animaciones: abre directo
+                e.preventDefault();
+                if (card.classList.contains('is-launch')) return;
+                var brand = getComputedStyle(card).getPropertyValue('--brand').trim() || '#111827';
+                var name = (card.querySelector('.soc-txt b') || {}).textContent || '';
+                var small = card.querySelector('.soc-txt small');
+                var handle = small ? small.textContent : '';
+                var rc = card.getBoundingClientRect();
+                var fx = e.clientX ? e.clientX - rc.left : rc.width / 2;
+                var fy = e.clientY ? e.clientY - rc.top : rc.height / 2;
+
+                var fill = document.createElement('span'); fill.className = 'soc-fill';
+                fill.style.setProperty('--fx', (fx / rc.width * 100) + '%');
+                fill.style.setProperty('--fy', (fy / rc.height * 100) + '%');
+                var bar = document.createElement('span'); bar.className = 'soc-bar';
+                card.appendChild(fill); card.appendChild(bar);
+                card.classList.add('is-launch');
+                if (small) small.textContent = 'Abriendo…';
+
+                var reach = Math.hypot(Math.max(fx, rc.width - fx), Math.max(fy, rc.height - fy)) / 5 + 2;
+                fill.animate([{ transform: 'scale(0)' }, { transform: 'scale(' + reach + ')' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+                bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 680, delay: 80, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+                card.animate([{ scale: '1' }, { scale: '.94', offset: .18 }, { scale: '1.05', offset: .55 }, { scale: '1' }], { duration: 650, easing: 'ease-out' });
+                var ic = card.querySelector('.soc-ic');
+                if (ic) {
+                    ic.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-14deg) scale(.85)', offset: .2 }, { transform: 'rotate(360deg) scale(1.22)', offset: .7 }, { transform: 'rotate(360deg) scale(1)' }],
+                        { duration: 760, easing: 'cubic-bezier(.3,.6,.2,1)' });
+                    var ri = ic.getBoundingClientRect();
+                    burst(ri.left + ri.width / 2, ri.top + ri.height / 2, brand);
+                } else {
+                    burst(e.clientX, e.clientY, brand);
+                }
+                toast(card, 'Abriendo ' + name + ' ↗', brand);
+
+                setTimeout(function () { openLink(url); }, 720);
+                setTimeout(function () {
+                    var out = fill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
+                    bar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+                    card.classList.remove('is-launch');
+                    if (small) small.textContent = handle;
+                    out.onfinish = function () { fill.remove(); bar.remove(); };
+                }, 1250);
+            });
+        });
+    })();
 })();
