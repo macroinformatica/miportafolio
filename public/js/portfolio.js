@@ -259,6 +259,18 @@
         if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); focusSearch(); }
     });
 
+    // Enlaces a "Sistemas": en escritorio la columna ya está a la vista, así que solo se resalta.
+    $$('a[href="#sistemas"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var aside = $('#sistemas');
+            if (!aside || getComputedStyle(aside).position !== 'sticky') return;
+            e.preventDefault();
+            aside.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            aside.classList.remove('is-flash'); void aside.offsetWidth; aside.classList.add('is-flash');
+            setTimeout(function () { aside.classList.remove('is-flash'); }, 1300);
+        });
+    });
+
     /* ---------------- Galería con zoom desde la miniatura ---------------- */
     var systems = [];
     try { systems = JSON.parse($('#systemsData').textContent || '[]'); } catch (err) { systems = []; }

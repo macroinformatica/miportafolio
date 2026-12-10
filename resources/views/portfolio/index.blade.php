@@ -61,22 +61,15 @@
     {{-- ============ MENÚ IZQUIERDO ============ --}}
     <aside class="side-l" id="sideMenu" aria-label="Secciones del portafolio">
         <div class="side-group">
-            <p class="side-title">Empezando</p>
+            <p class="side-title">Sobre mí</p>
             <a href="#intro" data-spy="intro">Introducción</a>
             <a href="#metodologias" data-spy="metodologias">Metodologías</a>
             <a href="#stack" data-spy="stack">Stack técnico</a>
         </div>
         <div class="side-group">
-            <p class="side-title">Sistemas a medida</p>
-            @foreach ($systems as $s)
-                <a href="#sistemas" data-open-sys="{{ $s['id'] }}">{{ $s['name'] }}</a>
-            @endforeach
-        </div>
-        <div class="side-group">
-            <p class="side-title">Experiencia</p>
-            @foreach ($p['experience'] as $job)
-                <a href="#exp-{{ $loop->index }}">{{ $job['short'] }}</a>
-            @endforeach
+            <p class="side-title">Trayectoria</p>
+            <a href="#experiencia" data-spy="experiencia">Experiencia laboral</a>
+            <a href="#sistemas">Sistemas a medida</a>
         </div>
         <div class="side-group">
             <p class="side-title">Contacto</p>
@@ -91,7 +84,7 @@
 
             {{-- Introducción --}}
             <section id="intro" data-section>
-                <p class="eyebrow fx-up">Empezando</p>
+                <p class="eyebrow fx-up">Sobre mí</p>
                 <div class="h1-wrap">
                     <h1 class="h1 fx-up d1">Hola, soy {{ $profile['full_name'] }}</h1>
                     <div class="sticker" aria-hidden="true">
