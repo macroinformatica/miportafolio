@@ -10,7 +10,7 @@
         'category'    => $s['category'],
         'description' => $s['description'] ?? '',
         'tags'        => $s['tags'] ?? '',
-        'accent'      => $s['accent'] ?? '#D42A02',
+        'accent'      => $s['accent'] ?? '#FF2D20',
         'images'      => collect($s['images'] ?? [])->map(fn ($img) => asset($img))->values()->all(),
     ]);
     $cvExists = is_file(public_path($profile['cv']));

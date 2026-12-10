@@ -16,7 +16,7 @@
 <td style="padding:24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
 <tr><td style="padding:6px 0;color:#6B7280;width:110px">Nombre</td><td style="padding:6px 0;font-weight:bold">{{ $contact->name }}</td></tr>
-<tr><td style="padding:6px 0;color:#6B7280">Correo</td><td style="padding:6px 0"><a href="mailto:{{ $contact->email }}" style="color:#D42A02">{{ $contact->email }}</a></td></tr>
+<tr><td style="padding:6px 0;color:#6B7280">Correo</td><td style="padding:6px 0"><a href="mailto:{{ $contact->email }}" style="color:#FF2D20">{{ $contact->email }}</a></td></tr>
 @if ($contact->phone)
 <tr><td style="padding:6px 0;color:#6B7280">Teléfono</td><td style="padding:6px 0">{{ $contact->phone }}</td></tr>
 @endif

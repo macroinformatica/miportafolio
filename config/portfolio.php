@@ -63,7 +63,7 @@ return [
         ['Python',     'Py',  '#1D4ED8', '#EFF6FF'],
         ['PHP',        'PHP', '#4338CA', '#EEF2FF'],
         ['TypeScript', 'TS',  '#1E5FA8', '#EFF6FF'],
-        ['Laravel',    'Lv',  '#D42A02', '#FFF1EC'],
+        ['Laravel',    'Lv',  '#FF2D20', '#FFF1F0'],
         ['React',      'Re',  '#0E7490', '#ECFEFF'],
         ['Node.js',    'Nd',  '#15803D', '#F0FDF4'],
         ['MySQL',      'SQL', '#0E7490', '#F0F9FF'],

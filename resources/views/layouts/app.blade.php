@@ -10,11 +10,11 @@
 <meta property="og:title" content="@yield('title', 'Portafolio')">
 <meta property="og:description" content="@yield('description')">
 <meta property="og:url" content="{{ url('/') }}">
-<meta name="theme-color" content="#D42A02">
+<meta name="theme-color" content="#FF2D20">
 <link rel="icon" href="{{ asset('favicon.ico') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}?v={{ filemtime(public_path('css/portfolio.css')) }}">
 <script>document.documentElement.classList.add('js');</script>
 </head>

@@ -14,7 +14,7 @@
         var ctx = cv.getContext('2d');
         var P = [], W = 0, H = 0, raf = null;
         var mouse = { x: -9999, y: -9999 };
-        var RGB = '212,42,2', LINK = 130, GRAB = 190;
+        var RGB = '255,45,32', LINK = 130, GRAB = 190;
 
         function mk() {
             return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.6 + 1.1, accent: Math.random() < .25 };
