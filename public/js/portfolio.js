@@ -514,7 +514,7 @@
 
     /* ---------- Redes sociales: efecto al hacer clic y luego abrir el enlace ---------- */
     (function () {
-        var cards = document.querySelectorAll('.soc');
+        var cards = document.querySelectorAll('.soc, .tech');
         if (!cards.length) return;
         var layer = null;
         setTimeout(function () { getLayer(); }, 0); // se crea antes del primer clic para evitar parpadeos
@@ -596,8 +596,8 @@
             if (small && !card._handle) card._handle = small.textContent;
             return {
                 brand: getComputedStyle(card).getPropertyValue('--brand').trim() || '#111827',
-                name: (card.querySelector('.soc-txt b') || {}).textContent || '',
-                small: small, ic: card.querySelector('.soc-ic'), rc: card.getBoundingClientRect()
+                name: (card.querySelector('.soc-txt b, .tech-n') || {}).textContent || '',
+                small: small, ic: card.querySelector('.soc-ic, .tech-ic'), rc: card.getBoundingClientRect(), link: card.tagName === 'A'
             };
         }
         function getFill(card) {
@@ -633,7 +633,7 @@
             var now = Date.now();
             if (!card._lastBurst || now - card._lastBurst > 900) { card._lastBurst = now; burstFrom(d.ic, e.clientX, e.clientY, d.brand); }
             hideToast(card._toast);
-            card._toast = toast(card, 'Visitar mi ' + d.name + ' ↗', d.brand);
+            if (d.link) card._toast = toast(card, 'Visitar mi ' + d.name + ' ↗', d.brand);
         }
         function leave(card, e) {
             if (!card._hot) return;
@@ -679,6 +679,15 @@
             if (reduceMotion || !card.animate) return; // sin animaciones: enlace normal
             card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') enter(card, e); });
             card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') leave(card, e); });
+            if (card.tagName !== 'A') {
+                card.addEventListener('pointerdown', function (e) {
+                    if (e.pointerType === 'mouse') return;
+                    enter(card, e);
+                    clearTimeout(card._tapT);
+                    card._tapT = setTimeout(function () { leave(card, e); }, 900);
+                });
+                return;
+            }
             card.addEventListener('click', function (e) {
                 if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
                 if (card._hot) {

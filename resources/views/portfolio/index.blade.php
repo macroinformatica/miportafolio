@@ -170,7 +170,7 @@
                 <h3 class="label-up reveal" style="margin-top:28px;font-size:13px">Lenguajes y tecnologías</h3>
                 <ul class="tgrid reveal">
                     @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
-                        <li class="tech"><span class="tech-ic" style="background:{{ $bg }};color:{{ $fg }}" aria-hidden="true">{{ $abbr }}</span><span class="tech-n">{{ $name }}</span></li>
+                        <li class="tech" style="--brand:{{ $fg }};--brand-soft:{{ $bg }}"><span class="tech-ic" aria-hidden="true">{{ $abbr }}</span><span class="tech-n">{{ $name }}</span></li>
                     @endforeach
                 </ul>
                 <div class="terminal reveal">
