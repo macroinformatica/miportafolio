@@ -169,8 +169,8 @@
                 <p class="p reveal">Las herramientas con las que construyo a diario:</p>
                 <h3 class="label-up reveal" style="margin-top:28px;font-size:13px">Lenguajes y tecnologías</h3>
                 <ul class="tgrid reveal">
-                    @foreach ($p['skills'] as [$name, $abbr, $fg, $bg])
-                        <li class="tech" style="--brand:{{ $fg }};--brand-soft:{{ $bg }}"><span class="tech-ic" aria-hidden="true">{{ $abbr }}</span><span class="tech-n">{{ $name }}</span></li>
+                    @foreach ($p['skills'] as [$name, $abbr, $fg, $bg, $logo])
+                        <li class="tech" style="--brand:{{ $fg }};--brand-soft:{{ $bg }}"><span class="tech-ic" aria-hidden="true"><img src="{{ asset($logo) }}" alt="" width="24" height="24" loading="lazy"></span><span class="tech-n">{{ $name }}</span></li>
                     @endforeach
                 </ul>
                 <div class="terminal reveal">

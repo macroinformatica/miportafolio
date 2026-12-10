@@ -60,15 +60,15 @@ return [
 
     // Lenguajes y tecnologías: [nombre, iniciales, color de texto, color de fondo]
     'skills' => [
-        ['Python',     'Py',  '#1D4ED8', '#EFF6FF'],
-        ['PHP',        'PHP', '#4338CA', '#EEF2FF'],
-        ['TypeScript', 'TS',  '#1E5FA8', '#EFF6FF'],
-        ['Laravel',    'Lv',  '#FF2D20', '#FFF1F0'],
-        ['React',      'Re',  '#0E7490', '#ECFEFF'],
-        ['Node.js',    'Nd',  '#15803D', '#F0FDF4'],
-        ['MySQL',      'SQL', '#0E7490', '#F0F9FF'],
-        ['LangChain',  'LC',  '#0F766E', '#F0FDFA'],
-        ['n8n',        'n8n', '#BE123C', '#FFF1F2'],
+        ['Python',     'Py',  '#1D4ED8', '#EFF6FF', 'img/stack/python.svg'],
+        ['PHP',        'PHP', '#4338CA', '#EEF2FF', 'img/stack/php.svg'],
+        ['TypeScript', 'TS',  '#1E5FA8', '#EFF6FF', 'img/stack/typescript.svg'],
+        ['Laravel',    'Lv',  '#FF2D20', '#FFF1F0', 'img/stack/laravel.svg'],
+        ['React',      'Re',  '#0E7490', '#ECFEFF', 'img/stack/react.svg'],
+        ['Node.js',    'Nd',  '#15803D', '#F0FDF4', 'img/stack/nodejs.svg'],
+        ['MySQL',      'SQL', '#0E7490', '#F0F9FF', 'img/stack/mysql.svg'],
+        ['LangChain',  'LC',  '#0F766E', '#F0FDFA', 'img/stack/langchain.svg'],
+        ['n8n',        'n8n', '#BE123C', '#FFF1F2', 'img/stack/n8n.svg'],
     ],
 
     'terminal' => [
